@@ -1,0 +1,233 @@
+{
+  "wheel": "nvdiffrast-0.4.0+spellcast3d.1-cp311-cp311-linux_x86_64.whl",
+  "sha256": "4a385b1850a050cb5b4d0e049daf2d3d08dd85406d3cb6aa635daf22269a4d28",
+  "size_bytes": 4205112,
+  "tags": [
+    "cp311-cp311-linux_x86_64"
+  ],
+  "build_seconds": 384,
+  "sources": {
+    "repo": "https://github.com/IgorAherne/nvdiffrast.git",
+    "branch": "updates-1",
+    "commit": "933724c7d81c58f0231cb5d5e8bc70024ac01b29",
+    "how": "blob-less clone with a sparse checkout of csrc/, nvdiffrast/, setup.py, pyproject.toml, LICENSE.txt, README.md, MANIFEST.in: each the same git object as at NVlabs/nvdiffrast v0.4.0 (253ac4fcea7de5f396371124af597e6cc957bfae), compared on the build machine",
+    "upstream": {
+      "repo": "https://github.com/NVlabs/nvdiffrast.git",
+      "tag": "v0.4.0",
+      "commit": "253ac4fcea7de5f396371124af597e6cc957bfae"
+    }
+  },
+  "patches": [
+    {
+      "id": "local-version",
+      "file": "pyproject.toml",
+      "from": "version = \"0.4.0\"",
+      "to": "version = \"0.4.0+spellcast3d.1\"",
+      "why": "the Windows wheel's one source change (build_nvdiffrast_win.py); no code change"
+    }
+  ],
+  "torch_cuda_arch_list": "6.1;7.0;7.5;8.0;8.6;8.9;9.0+PTX",
+  "torch_cuda_arch_list_from": "the Windows wheel's sidecar (nvdiffrast.json)",
+  "cuobjdump": {
+    "_nvdiffrast_c.cpython-311-x86_64-linux-gnu.so": {
+      "sass_sm": [
+        "sm_61",
+        "sm_70",
+        "sm_75",
+        "sm_80",
+        "sm_86",
+        "sm_89",
+        "sm_90"
+      ],
+      "ptx_compute": [
+        "sm_90"
+      ],
+      "cubin_images": 35,
+      "ptx_images": 5
+    }
+  },
+  "toolchain": {
+    "os": "Ubuntu 22.04.5 LTS",
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.10) 2.35",
+    "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "nvcc": "Build cuda_12.8.r12.8/compiler.35583870_0",
+    "cuda_toolkit": "/usr/local/cuda-12.8",
+    "python": "3.11.18",
+    "torch": "2.8.0+cu128",
+    "torch_cuda": "12.8",
+    "setuptools": "80.9.0",
+    "wheel": "0.45.1",
+    "ninja": "1.13.2.git.kitware.jobserver-pipe-1"
+  },
+  "build": {
+    "script": "code/release/wheels/nvdiffrast/build_nvdiffrast_linux.sh",
+    "command": "python -m pip wheel . --no-deps --no-build-isolation --disable-pip-version-check -v -w <out>",
+    "env": {
+      "CUDA_HOME": "/usr/local/cuda-12.8",
+      "FORCE_CUDA": "1",
+      "MAX_JOBS": "10",
+      "CC": "gcc",
+      "CXX": "g++",
+      "CFLAGS": "-pthread -O3 -DNDEBUG -fwrapv",
+      "LDSHARED": "gcc -pthread -shared",
+      "LDCXXSHARED": "g++ -pthread -shared",
+      "unset": "CXXFLAGS CPPFLAGS LDFLAGS NVCC_PREPEND_FLAGS NVCC_APPEND_FLAGS",
+      "TORCH_CUDA_ARCH_LIST": "6.1;7.0;7.5;8.0;8.6;8.9;9.0+PTX"
+    }
+  },
+  "build_seconds_note": "wall time on a container held to 7.68 CPU cores and shared with another build at the time: not a figure to plan with",
+  "shared_objects": {
+    "_nvdiffrast_c.cpython-311-x86_64-linux-gnu.so": {
+      "size_bytes": 17548792,
+      "sha256": "fec1cda30fbbff3c6c5e8537a89f69d09a7960851d4b4f324490e05bad7ea233",
+      "needed": [
+        "libc10.so",
+        "libtorch_cpu.so",
+        "libtorch_python.so",
+        "libcudart.so.12",
+        "libc10_cuda.so",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "runpath": [],
+      "ldd_not_found": [],
+      "symbol_versions_max": {
+        "GLIBC": "2.32",
+        "GLIBCXX": "3.4.21",
+        "CXXABI": "1.3.11",
+        "GCC": "3.0"
+      },
+      "host_instructions": {
+        "total": 67294,
+        "scalar_float_sse2": 29,
+        "scalar_float_vex": 0,
+        "other_vex": 0,
+        "avx2": 0,
+        "fma": 0,
+        "bmi1": 0,
+        "bmi2": 0,
+        "avx512": 0,
+        "f16c": 0,
+        "movbe": 0,
+        "lzcnt_tzcnt": 0
+      }
+    }
+  },
+  "metadata": {
+    "Name": [
+      "nvdiffrast"
+    ],
+    "Version": [
+      "0.4.0+spellcast3d.1"
+    ],
+    "Requires-Dist": [
+      "numpy"
+    ],
+    "Requires-Python": [
+      ">=3.6"
+    ]
+  },
+  "wheel_files": 9,
+  "smoke": {
+    "test128": {
+      "ok": true,
+      "result": {
+        "version": "0.4.0+spellcast3d.1",
+        "extension": "_nvdiffrast_c.cpython-311-x86_64-linux-gnu.so",
+        "covered_pixels": 1352,
+        "triangle_ids": [
+          0.0,
+          1.0
+        ],
+        "colour_sum_error": 5.960464477539063e-08,
+        "rast_sha256": "8b1a67735dfc5f1b30b47b49bab938301ead9831895038d35a04caad6e92c6c1",
+        "image_sha256": "6e21ce621316ac91c4a547be3553b90a2976b77d85d74daa4bdc1ad8d9a9100d",
+        "texture_linear_range": [
+          0.03152059018611908,
+          0.9687864780426025
+        ],
+        "texture_mip_finite": true,
+        "antialias_changed_pixels": 152,
+        "texture_sha256": "0e83c9cdb4700baa27bfc60bf2473e5bfa64045d5af0c202c2a026680d25f6e3",
+        "peel_layer_ids": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            2.0
+          ]
+        ],
+        "peak_card_mib": 0
+      }
+    },
+    "test126-plain": {
+      "ok": true,
+      "result": {
+        "version": "0.4.0+spellcast3d.1",
+        "extension": "_nvdiffrast_c.cpython-311-x86_64-linux-gnu.so",
+        "covered_pixels": 1352,
+        "triangle_ids": [
+          0.0,
+          1.0
+        ],
+        "colour_sum_error": 5.960464477539063e-08,
+        "rast_sha256": "8b1a67735dfc5f1b30b47b49bab938301ead9831895038d35a04caad6e92c6c1",
+        "image_sha256": "6e21ce621316ac91c4a547be3553b90a2976b77d85d74daa4bdc1ad8d9a9100d",
+        "texture_linear_range": [
+          0.03152059018611908,
+          0.9687864780426025
+        ],
+        "texture_mip_finite": true,
+        "antialias_changed_pixels": 152,
+        "texture_sha256": "0e83c9cdb4700baa27bfc60bf2473e5bfa64045d5af0c202c2a026680d25f6e3",
+        "peel_layer_ids": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            2.0
+          ]
+        ],
+        "peak_card_mib": 0
+      }
+    },
+    "test126-cuda128rt": {
+      "ok": true,
+      "result": {
+        "version": "0.4.0+spellcast3d.1",
+        "extension": "_nvdiffrast_c.cpython-311-x86_64-linux-gnu.so",
+        "covered_pixels": 1352,
+        "triangle_ids": [
+          0.0,
+          1.0
+        ],
+        "colour_sum_error": 5.960464477539063e-08,
+        "rast_sha256": "8b1a67735dfc5f1b30b47b49bab938301ead9831895038d35a04caad6e92c6c1",
+        "image_sha256": "6e21ce621316ac91c4a547be3553b90a2976b77d85d74daa4bdc1ad8d9a9100d",
+        "texture_linear_range": [
+          0.03152059018611908,
+          0.9687864780426025
+        ],
+        "texture_mip_finite": true,
+        "antialias_changed_pixels": 152,
+        "texture_sha256": "0e83c9cdb4700baa27bfc60bf2473e5bfa64045d5af0c202c2a026680d25f6e3",
+        "peel_layer_ids": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            2.0
+          ]
+        ],
+        "peak_card_mib": 0
+      }
+    }
+  }
+}

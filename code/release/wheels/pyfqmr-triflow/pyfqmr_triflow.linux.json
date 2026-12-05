@@ -1,0 +1,34 @@
+{
+  "wheel": "pyfqmr_triflow-0.5.0+triflow-cp311-cp311-linux_x86_64.whl",
+  "sha256": "cd09e428f6925bcdd3d25e45e7529d66835b48b9901ec54fb4554413beb28d8e",
+  "size_bytes": 176299,
+  "sources": [
+    {"repo": "https://github.com/DerKleineLi/pyfqmr-triflow", "commit": "c93a7671ba4a2163dd3c7ea6ab6b52ad0167cc72",
+     "why": "the commit TriFlow pins in third_party/pyfqmr-triflow (the Windows wheel's)"}
+  ],
+  "architectures": {"cuda": "none (CPU only)", "host": "x86-64 baseline (no -march / -mavx in any compile command)"},
+  "toolchain": {
+    "os": "Ubuntu 22.04.5", "glibc": "2.35", "gcc": "11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04.3)", "binutils": "2.38",
+    "python": "CPython 3.11.18 (python-build-standalone; its compile flags: -O3 -g -fPIC ...)",
+    "setuptools": "80.9.0", "wheel": "0.45.1", "Cython": "3.2.4", "numpy": "2.2.6"
+  },
+  "build_command": "build_pyfqmr_triflow_linux.sh <out> <work>  ->  python -m pip wheel <git-archive export> --no-deps --no-build-isolation -v -w <work>/wheel-out",
+  "env": {"CC": "gcc", "CXX": "g++", "LDFLAGS": "-Wl,--strip-debug", "SOURCE_DATE_EPOCH": "the pinned commit's time", "PYTHONHASHSEED": "0"},
+  "build_seconds": 142,
+  "patches": [],
+  "verification": {
+    "extension": "pyfqmr_triflow/Simplify.cpython-311-x86_64-linux-gnu.so, 369456 bytes",
+    "needed": ["libstdc++.so.6", "libm.so.6", "libgcc_s.so.1", "libc.so.6"],
+    "ldd": "all found (system libraries only)",
+    "max_symbol_versions": {"GLIBC": "2.29", "GLIBCXX": "3.4.29", "CXXABI": "1.3.9", "GCC": "3.0"},
+    "host_code": {"instructions": 53850, "vex_or_avx": 0, "avx2": 0, "fma": 0, "bmi2": 0, "f16c": 0},
+    "license": "dist-info/licenses/LICENSE equals the repository's LICENSE",
+    "tests": {
+      "script": "code/release/wheels/pyfqmr-triflow/smoke_pyfqmr_triflow.py on example/Stanford_Bunny_sample.stl, wheel installed with --no-deps into a fresh venv (numpy 2.2.6, scipy 1.15.3, trimesh 4.11.2)",
+      "checks_passed": "9/9",
+      "faces_out": {"plain_qem_target_4000": 4000, "custom_quadrics_qem_cap_12": 9660},
+      "mean_dist_to_target_roots": {"plain": 6.7076, "custom": 1.5128},
+      "same_as_windows_sidecar": "the four figures above equal code/whl/pyfqmr_triflow.json's"
+    }
+  }
+}

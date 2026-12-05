@@ -1,0 +1,478 @@
+{
+  "wheel": "sageattention-2.2.0+cu128torch2.8.0.post9-cp39-abi3-linux_x86_64.whl",
+  "sha256": "df25fae596f16f335236a6ffe56b4eb0575f4cba22dee572c5209a75e94e4975",
+  "size_bytes": 21672902,
+  "tags": [
+    "cp39-abi3-linux_x86_64"
+  ],
+  "build_seconds": 2141,
+  "sources": {
+    "repo": "https://github.com/IgorAherne/SageAttention.git",
+    "commit": "954bf705edaf7321b9ae9bb7815e648b4c102fa4",
+    "how": "git clone, checkout of the commit; built as committed"
+  },
+  "patches": [],
+  "torch_cuda_arch_list": "6.1;7.5;8.0;8.6;8.9;9.0;12.0",
+  "torch_cuda_arch_list_from": "the Windows wheel's sidecar (sageattention.json: \"6.1 7.5 8.0 8.6 8.9 9.0 12.0\")",
+  "cuobjdump": {
+    "sageattention/_fused.abi3.so": {
+      "sass_sm": [
+        "sm_75",
+        "sm_80",
+        "sm_89",
+        "sm_90a",
+        "sm_120a"
+      ],
+      "ptx_compute": [],
+      "cubin_images": 5,
+      "ptx_images": 0
+    },
+    "sageattention/_qattn_sm61.abi3.so": {
+      "sass_sm": [
+        "sm_61"
+      ],
+      "ptx_compute": [],
+      "cubin_images": 6,
+      "ptx_images": 0
+    },
+    "sageattention/_qattn_sm75.abi3.so": {
+      "sass_sm": [
+        "sm_75"
+      ],
+      "ptx_compute": [],
+      "cubin_images": 2,
+      "ptx_images": 0
+    },
+    "sageattention/_qattn_sm80.abi3.so": {
+      "sass_sm": [
+        "sm_80",
+        "sm_86",
+        "sm_89"
+      ],
+      "ptx_compute": [
+        "sm_89"
+      ],
+      "cubin_images": 6,
+      "ptx_images": 2
+    },
+    "sageattention/_qattn_sm89.abi3.so": {
+      "sass_sm": [
+        "sm_89",
+        "sm_120a"
+      ],
+      "ptx_compute": [],
+      "cubin_images": 14,
+      "ptx_images": 0
+    },
+    "sageattention/_qattn_sm90.abi3.so": {
+      "sass_sm": [
+        "sm_90a"
+      ],
+      "ptx_compute": [],
+      "cubin_images": 1,
+      "ptx_images": 0
+    }
+  },
+  "toolchain": {
+    "os": "Ubuntu 22.04.5 LTS",
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.10) 2.35",
+    "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "nvcc": "Build cuda_12.8.r12.8/compiler.35583870_0",
+    "cuda_toolkit": "/usr/local/cuda-12.8",
+    "python": "3.11.18",
+    "torch": "2.8.0+cu128",
+    "torch_cuda": "12.8",
+    "setuptools": "80.9.0",
+    "wheel": "0.45.1",
+    "ninja": "1.13.2.git.kitware.jobserver-pipe-1"
+  },
+  "build": {
+    "script": "code/release/wheels/sageattention/build_sageattention_linux.sh",
+    "command": "python -m pip wheel . --no-deps --no-build-isolation --disable-pip-version-check -v -w <out>",
+    "env": {
+      "CUDA_HOME": "/usr/local/cuda-12.8",
+      "FORCE_CUDA": "1",
+      "MAX_JOBS": "14",
+      "CC": "gcc",
+      "CXX": "g++",
+      "CFLAGS": "-pthread -O3 -DNDEBUG -fwrapv",
+      "LDSHARED": "gcc -pthread -shared",
+      "LDCXXSHARED": "g++ -pthread -shared",
+      "unset": "CXXFLAGS CPPFLAGS LDFLAGS NVCC_PREPEND_FLAGS NVCC_APPEND_FLAGS",
+      "TORCH_CUDA_ARCH_LIST": "6.1;7.5;8.0;8.6;8.9;9.0;12.0",
+      "SAGEATTENTION_WHEEL_VERSION_SUFFIX": "+cu128torch2.8.0.post9",
+      "SAGEATTENTION_SM80_PTX": "1",
+      "NVCC_THREADS": "1",
+      "EXT_PARALLEL": "1",
+      "LIBRARY_PATH": "$CUDA_HOME/lib64/stubs (_qattn_sm90 links -lcuda)",
+      "LDFLAGS": "-Wl,--strip-debug (setup.py compiles the host code with -g)"
+    }
+  },
+  "build_seconds_note": "wall time on a container held to 7.68 CPU cores and shared with another build at the time: not a figure to plan with",
+  "shared_objects": {
+    "sageattention/_fused.abi3.so": {
+      "size_bytes": 1569000,
+      "sha256": "e46877826034431d941d39495d337b14b146e52c34d7787dae3bfb523fd52b56",
+      "needed": [
+        "libc10.so",
+        "libtorch_cpu.so",
+        "libcudart.so.12",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "runpath": [],
+      "ldd_not_found": [],
+      "symbol_versions_max": {
+        "GLIBC": "2.32",
+        "GLIBCXX": "3.4.21",
+        "CXXABI": "1.3.9",
+        "GCC": "3.0"
+      },
+      "host_instructions": {
+        "total": 32084,
+        "scalar_float_sse2": 84,
+        "scalar_float_vex": 0,
+        "other_vex": 0,
+        "avx2": 0,
+        "fma": 0,
+        "bmi1": 0,
+        "bmi2": 0,
+        "avx512": 0,
+        "f16c": 0,
+        "movbe": 0,
+        "lzcnt_tzcnt": 0
+      }
+    },
+    "sageattention/_qattn_sm61.abi3.so": {
+      "size_bytes": 3178112,
+      "sha256": "299c0049154a636099f5b8032cb7f0d70a486b0c3cfe4656f56254dabb65ba92",
+      "needed": [
+        "libc10.so",
+        "libtorch_cpu.so",
+        "libcudart.so.12",
+        "libc10_cuda.so",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "runpath": [],
+      "ldd_not_found": [],
+      "symbol_versions_max": {
+        "GLIBC": "2.32",
+        "GLIBCXX": "3.4.21",
+        "CXXABI": "1.3.9",
+        "GCC": "3.0"
+      },
+      "host_instructions": {
+        "total": 62706,
+        "scalar_float_sse2": 268,
+        "scalar_float_vex": 0,
+        "other_vex": 0,
+        "avx2": 0,
+        "fma": 0,
+        "bmi1": 0,
+        "bmi2": 0,
+        "avx512": 0,
+        "f16c": 0,
+        "movbe": 0,
+        "lzcnt_tzcnt": 0
+      }
+    },
+    "sageattention/_qattn_sm75.abi3.so": {
+      "size_bytes": 437840,
+      "sha256": "f7b784f39001352f25cb80f702bb0ffd0c1f502a4f2756e8a75fb09eae87a493",
+      "needed": [
+        "libc10.so",
+        "libtorch_cpu.so",
+        "libcudart.so.12",
+        "libc10_cuda.so",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "runpath": [],
+      "ldd_not_found": [],
+      "symbol_versions_max": {
+        "GLIBC": "2.32",
+        "GLIBCXX": "3.4.21",
+        "CXXABI": "1.3.9",
+        "GCC": "3.0"
+      },
+      "host_instructions": {
+        "total": 11545,
+        "scalar_float_sse2": 18,
+        "scalar_float_vex": 0,
+        "other_vex": 0,
+        "avx2": 0,
+        "fma": 0,
+        "bmi1": 0,
+        "bmi2": 0,
+        "avx512": 0,
+        "f16c": 0,
+        "movbe": 0,
+        "lzcnt_tzcnt": 0
+      }
+    },
+    "sageattention/_qattn_sm80.abi3.so": {
+      "size_bytes": 28248968,
+      "sha256": "1c6ed657e0bae4e18e9e5848da93d1a3759e710c87ece1614cc98141524514bf",
+      "needed": [
+        "libc10.so",
+        "libtorch_cpu.so",
+        "libcudart.so.12",
+        "libc10_cuda.so",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "runpath": [],
+      "ldd_not_found": [],
+      "symbol_versions_max": {
+        "GLIBC": "2.32",
+        "GLIBCXX": "3.4.21",
+        "CXXABI": "1.3.9",
+        "GCC": "3.0"
+      },
+      "host_instructions": {
+        "total": 66003,
+        "scalar_float_sse2": 631,
+        "scalar_float_vex": 0,
+        "other_vex": 0,
+        "avx2": 0,
+        "fma": 0,
+        "bmi1": 0,
+        "bmi2": 0,
+        "avx512": 0,
+        "f16c": 0,
+        "movbe": 0,
+        "lzcnt_tzcnt": 0
+      }
+    },
+    "sageattention/_qattn_sm89.abi3.so": {
+      "size_bytes": 30997496,
+      "sha256": "f11168be1f9a8dff17558b29ba6dad571f64a6be22a7ab5e8789729aedd330c1",
+      "needed": [
+        "libc10.so",
+        "libtorch_cpu.so",
+        "libcudart.so.12",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "runpath": [],
+      "ldd_not_found": [],
+      "symbol_versions_max": {
+        "GLIBC": "2.32",
+        "GLIBCXX": "3.4.21",
+        "CXXABI": "1.3.9",
+        "GCC": "3.0"
+      },
+      "host_instructions": {
+        "total": 99235,
+        "scalar_float_sse2": 915,
+        "scalar_float_vex": 0,
+        "other_vex": 0,
+        "avx2": 0,
+        "fma": 0,
+        "bmi1": 0,
+        "bmi2": 0,
+        "avx512": 0,
+        "f16c": 0,
+        "movbe": 0,
+        "lzcnt_tzcnt": 0
+      }
+    },
+    "sageattention/_qattn_sm90.abi3.so": {
+      "size_bytes": 2305128,
+      "sha256": "bc42ba44d7aaa2fca8e7425dd723902c43c9785baee0f1815e034c59e0a5cd22",
+      "needed": [
+        "libcuda.so.1",
+        "libc10.so",
+        "libtorch_cpu.so",
+        "libcudart.so.12",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "runpath": [],
+      "ldd_not_found": [],
+      "symbol_versions_max": {
+        "GLIBC": "2.32",
+        "GLIBCXX": "3.4.21",
+        "CXXABI": "1.3.9",
+        "GCC": "3.0"
+      },
+      "host_instructions": {
+        "total": 38639,
+        "scalar_float_sse2": 258,
+        "scalar_float_vex": 0,
+        "other_vex": 0,
+        "avx2": 0,
+        "fma": 0,
+        "bmi1": 0,
+        "bmi2": 0,
+        "avx512": 0,
+        "f16c": 0,
+        "movbe": 0,
+        "lzcnt_tzcnt": 0
+      }
+    }
+  },
+  "metadata": {
+    "Name": [
+      "sageattention"
+    ],
+    "Version": [
+      "2.2.0+cu128torch2.8.0.post9"
+    ],
+    "Requires-Dist": [],
+    "Requires-Python": [
+      ">=3.9"
+    ]
+  },
+  "wheel_files": 23,
+  "smoke": {
+    "test128": {
+      "ok": true,
+      "result": {
+        "version": "2.2.0+cu128torch2.8.0.post9",
+        "extensions": {
+          "_fused": "loads",
+          "_qattn_sm61": "loads",
+          "_qattn_sm75": "loads",
+          "_qattn_sm80": "loads",
+          "_qattn_sm89": "loads",
+          "_qattn_sm90": "loads"
+        },
+        "core_flags": {
+          "SM75_ENABLED": true,
+          "SM80_ENABLED": true,
+          "SM89_ENABLED": true,
+          "SM90_ENABLED": true
+        },
+        "public_rel_l2": {
+          "sageattn_qk_int8_pv_fp16_cuda": 0.01113522332161665,
+          "sageattn_qk_int8_pv_fp16_cuda/fp16+fp32": 0.01231000293046236,
+          "sageattn (auto)": 0.03731128200888634,
+          "sageattn_qk_int8_pv_fp8_cuda": 0.03727038577198982,
+          "sageattn_qk_int8_pv_fp16_triton": 0.013025984168052673
+        },
+        "fork_rel_l2": {
+          "sm80 inst_buf_sc3d": 0.012359404936432838,
+          "sm75 inst_buf_sc3d": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side a",
+          "sm61 sageattn_pascal (fp32 P.V)": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side a",
+          "sm61 sageattn_pascal (int8 P.V)": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side a"
+        },
+        "fork_ops_this_card_must_run": "sm80",
+        "pascal_twins_bit_equal": {
+          "u28/fp32": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "u28/int8": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "u44/fp32": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "u44/int8": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "s28/fp32": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "s28/int8": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "s24/fp32": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "s24/int8": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "k64/fp32": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "k64/int8": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported"
+        },
+        "peak_card_mib": 74
+      }
+    },
+    "test126-plain": {
+      "ok": true,
+      "result": {
+        "version": "2.2.0+cu128torch2.8.0.post9",
+        "extensions": {
+          "_fused": "loads",
+          "_qattn_sm61": "loads",
+          "_qattn_sm75": "loads",
+          "_qattn_sm80": "loads",
+          "_qattn_sm89": "loads",
+          "_qattn_sm90": "loads"
+        },
+        "core_flags": {
+          "SM75_ENABLED": true,
+          "SM80_ENABLED": true,
+          "SM89_ENABLED": true,
+          "SM90_ENABLED": true
+        },
+        "public_rel_l2": {
+          "sageattn_qk_int8_pv_fp16_cuda": 0.01113522332161665,
+          "sageattn_qk_int8_pv_fp16_cuda/fp16+fp32": 0.01231000293046236,
+          "sageattn (auto)": 0.03731128200888634,
+          "sageattn_qk_int8_pv_fp8_cuda": 0.03727038577198982,
+          "sageattn_qk_int8_pv_fp16_triton": 0.013025984168052673
+        },
+        "fork_rel_l2": {
+          "sm80 inst_buf_sc3d": 0.012359404936432838,
+          "sm75 inst_buf_sc3d": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side a",
+          "sm61 sageattn_pascal (fp32 P.V)": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side a",
+          "sm61 sageattn_pascal (int8 P.V)": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side a"
+        },
+        "fork_ops_this_card_must_run": "sm80",
+        "pascal_twins_bit_equal": {
+          "u28/fp32": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "u28/int8": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "u44/fp32": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "u44/int8": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "s28/fp32": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "s28/int8": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "s24/fp32": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "s24/int8": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "k64/fp32": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "k64/int8": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported"
+        },
+        "peak_card_mib": 74
+      }
+    },
+    "test126-cuda128rt": {
+      "ok": true,
+      "result": {
+        "version": "2.2.0+cu128torch2.8.0.post9",
+        "extensions": {
+          "_fused": "loads",
+          "_qattn_sm61": "loads",
+          "_qattn_sm75": "loads",
+          "_qattn_sm80": "loads",
+          "_qattn_sm89": "loads",
+          "_qattn_sm90": "loads"
+        },
+        "core_flags": {
+          "SM75_ENABLED": true,
+          "SM80_ENABLED": true,
+          "SM89_ENABLED": true,
+          "SM90_ENABLED": true
+        },
+        "public_rel_l2": {
+          "sageattn_qk_int8_pv_fp16_cuda": 0.01113522332161665,
+          "sageattn_qk_int8_pv_fp16_cuda/fp16+fp32": 0.01231000293046236,
+          "sageattn (auto)": 0.03731128200888634,
+          "sageattn_qk_int8_pv_fp8_cuda": 0.03727038577198982,
+          "sageattn_qk_int8_pv_fp16_triton": 0.013025984168052673
+        },
+        "fork_rel_l2": {
+          "sm80 inst_buf_sc3d": 0.012359404936432838,
+          "sm75 inst_buf_sc3d": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side a",
+          "sm61 sageattn_pascal (fp32 P.V)": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side a",
+          "sm61 sageattn_pascal (int8 P.V)": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side a"
+        },
+        "fork_ops_this_card_must_run": "sm80",
+        "pascal_twins_bit_equal": {
+          "u28/fp32": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "u28/int8": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "u44/fp32": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "u44/int8": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "s28/fp32": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "s28/int8": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "s24/fp32": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "s24/int8": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "k64/fp32": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported",
+          "k64/int8": "AcceleratorError: CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported"
+        },
+        "peak_card_mib": 74
+      }
+    }
+  }
+}

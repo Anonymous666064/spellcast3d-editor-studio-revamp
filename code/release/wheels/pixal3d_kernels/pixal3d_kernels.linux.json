@@ -1,0 +1,293 @@
+{
+  "wheel": "pixal3d_kernels-0.2.1-cp39-abi3-linux_x86_64.whl",
+  "sha256": "ae3a8799e774e641b7ae566a0e2f31afced44800825ce02cd4efb39a110bcfba",
+  "size_bytes": 3422879,
+  "tags": [
+    "cp39-abi3-linux_x86_64"
+  ],
+  "build_seconds": 356,
+  "sources": {
+    "repo": "https://github.com/IgorAherne/Pixal3D.git",
+    "branch": "spellcast3d",
+    "commit": "e88351469e62175db6c14b864d3dea72a3111f2c",
+    "folder": "pixal3d_kernels",
+    "how": "blob-less clone with a sparse checkout of pixal3d_kernels; the six files whose sha256 the Windows sidecar lists have those hashes here once their line ends are CRLF (the Windows build read a CRLF checkout)"
+  },
+  "patches": [],
+  "torch_cuda_arch_list": "6.1;7.0;7.5;8.0;8.6;8.9;9.0;12.0+PTX",
+  "torch_cuda_arch_list_from": "the Windows wheel's sidecar (pixal3d_kernels.json)",
+  "cuobjdump": {
+    "pixal3d_kernels/_C.abi3.so": {
+      "sass_sm": [
+        "sm_61",
+        "sm_70",
+        "sm_75",
+        "sm_80",
+        "sm_86",
+        "sm_89",
+        "sm_90",
+        "sm_120"
+      ],
+      "ptx_compute": [
+        "sm_120"
+      ],
+      "cubin_images": 40,
+      "ptx_images": 5
+    }
+  },
+  "toolchain": {
+    "os": "Ubuntu 22.04.5 LTS",
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.10) 2.35",
+    "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "nvcc": "Build cuda_12.8.r12.8/compiler.35583870_0",
+    "cuda_toolkit": "/usr/local/cuda-12.8",
+    "python": "3.11.18",
+    "torch": "2.8.0+cu128",
+    "torch_cuda": "12.8",
+    "setuptools": "80.9.0",
+    "wheel": "0.45.1",
+    "ninja": "1.13.2.git.kitware.jobserver-pipe-1"
+  },
+  "build": {
+    "script": "code/release/wheels/pixal3d_kernels/build_pixal3d_kernels_linux.sh",
+    "command": "python -m pip wheel . --no-deps --no-build-isolation --disable-pip-version-check -v -w <out>",
+    "env": {
+      "CUDA_HOME": "/usr/local/cuda-12.8",
+      "FORCE_CUDA": "1",
+      "MAX_JOBS": "13",
+      "CC": "gcc",
+      "CXX": "g++",
+      "CFLAGS": "-pthread -O3 -DNDEBUG -fwrapv",
+      "LDSHARED": "gcc -pthread -shared",
+      "LDCXXSHARED": "g++ -pthread -shared",
+      "unset": "CXXFLAGS CPPFLAGS LDFLAGS NVCC_PREPEND_FLAGS NVCC_APPEND_FLAGS",
+      "TORCH_CUDA_ARCH_LIST": "6.1;7.0;7.5;8.0;8.6;8.9;9.0;12.0+PTX",
+      "NVCC_THREADS": "1"
+    }
+  },
+  "build_seconds_note": "wall time on a container held to 7.68 CPU cores and shared with another build at the time: not a figure to plan with",
+  "shared_objects": {
+    "pixal3d_kernels/_C.abi3.so": {
+      "size_bytes": 12710920,
+      "sha256": "664cbf1f1a98c8a1d959fb63d71018d0a9231593937d13c4def19472fc2c7d09",
+      "needed": [
+        "libc10.so",
+        "libtorch_cpu.so",
+        "libcudart.so.12",
+        "libc10_cuda.so",
+        "libtorch_cuda.so",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "runpath": [],
+      "ldd_not_found": [],
+      "symbol_versions_max": {
+        "GLIBC": "2.32",
+        "GLIBCXX": "3.4.21",
+        "CXXABI": "1.3.9",
+        "GCC": "3.0"
+      },
+      "host_instructions": {
+        "total": 33715,
+        "scalar_float_sse2": 43,
+        "scalar_float_vex": 0,
+        "other_vex": 0,
+        "avx2": 0,
+        "fma": 0,
+        "bmi1": 0,
+        "bmi2": 0,
+        "avx512": 0,
+        "f16c": 0,
+        "movbe": 0,
+        "lzcnt_tzcnt": 0
+      }
+    }
+  },
+  "metadata": {
+    "Name": [
+      "pixal3d_kernels"
+    ],
+    "Version": [
+      "0.2.1"
+    ],
+    "Requires-Dist": [],
+    "Requires-Python": [
+      ">=3.9"
+    ]
+  },
+  "wheel_files": 6,
+  "smoke": {
+    "test128": {
+      "ok": true,
+      "result": {
+        "version": "0.2.1",
+        "ops": [
+          "int8_gemm_group",
+          "int8_gemm_group_q4",
+          "int8_gemm_group_f5",
+          "quantize_rows",
+          "modulate",
+          "residual_gated",
+          "qk_norm_rope",
+          "int8_gemm_group80"
+        ],
+        "int_product_exact_imma": true,
+        "int_product_exact_dp4a": true,
+        "int_product_exact_by_card": true,
+        "fp32_max_rel_err_imma": 4.722062620257322e-05,
+        "fp32_max_rel_err_dp4a": 4.722062620257322e-05,
+        "twin_q4_gelu0_bit_equal": true,
+        "twin_f5_gelu0_bit_equal": true,
+        "imma_vs_dp4a_group_gelu0_max_diff": 0.0,
+        "twin_q4_gelu1_bit_equal": true,
+        "twin_f5_gelu1_bit_equal": true,
+        "imma_vs_dp4a_group_gelu1_max_diff": 0.0,
+        "modulate_float16_bit_equal": true,
+        "residual_gated_float16_bit_equal": true,
+        "modulate_float32_bit_equal": true,
+        "residual_gated_float32_bit_equal": true,
+        "qk_norm_max_diff_against_eager": 0.0,
+        "quantize_rows_g0_float16_equals_torch": true,
+        "quantize_rows_g0_float32_equals_torch": true,
+        "quantize_rows_g0_bfloat16_equals_torch": true,
+        "quantize_rows_g128_float16_equals_torch": true,
+        "quantize_rows_g128_float32_equals_torch": true,
+        "quantize_rows_g128_bfloat16_equals_torch": true,
+        "fork_int8mm_ready": [
+          true,
+          "",
+          "triton"
+        ],
+        "fork_group80_loaded": true,
+        "fork_group_cuda_check_by_tile": {
+          "0": true,
+          "1": true,
+          "2": true,
+          "3": true,
+          "4": true,
+          "6": true
+        },
+        "fork_self_check_cuda_gemm": [
+          true,
+          ""
+        ],
+        "peak_card_mib": 31
+      }
+    },
+    "test126-plain": {
+      "ok": true,
+      "result": {
+        "version": "0.2.1",
+        "ops": [
+          "int8_gemm_group",
+          "int8_gemm_group_q4",
+          "int8_gemm_group_f5",
+          "quantize_rows",
+          "modulate",
+          "residual_gated",
+          "qk_norm_rope",
+          "int8_gemm_group80"
+        ],
+        "int_product_exact_imma": true,
+        "int_product_exact_dp4a": true,
+        "int_product_exact_by_card": true,
+        "fp32_max_rel_err_imma": 4.722062620257322e-05,
+        "fp32_max_rel_err_dp4a": 4.722062620257322e-05,
+        "twin_q4_gelu0_bit_equal": true,
+        "twin_f5_gelu0_bit_equal": true,
+        "imma_vs_dp4a_group_gelu0_max_diff": 0.0,
+        "twin_q4_gelu1_bit_equal": true,
+        "twin_f5_gelu1_bit_equal": true,
+        "imma_vs_dp4a_group_gelu1_max_diff": 0.0,
+        "modulate_float16_bit_equal": true,
+        "residual_gated_float16_bit_equal": true,
+        "modulate_float32_bit_equal": true,
+        "residual_gated_float32_bit_equal": true,
+        "qk_norm_max_diff_against_eager": 0.0,
+        "quantize_rows_g0_float16_equals_torch": true,
+        "quantize_rows_g0_float32_equals_torch": true,
+        "quantize_rows_g0_bfloat16_equals_torch": true,
+        "quantize_rows_g128_float16_equals_torch": true,
+        "quantize_rows_g128_float32_equals_torch": true,
+        "quantize_rows_g128_bfloat16_equals_torch": true,
+        "fork_int8mm_ready": [
+          true,
+          "",
+          "triton"
+        ],
+        "fork_group80_loaded": true,
+        "fork_group_cuda_check_by_tile": {
+          "0": true,
+          "1": true,
+          "2": true,
+          "3": true,
+          "4": true,
+          "6": true
+        },
+        "fork_self_check_cuda_gemm": [
+          true,
+          ""
+        ],
+        "peak_card_mib": 31
+      }
+    },
+    "test126-cuda128rt": {
+      "ok": true,
+      "result": {
+        "version": "0.2.1",
+        "ops": [
+          "int8_gemm_group",
+          "int8_gemm_group_q4",
+          "int8_gemm_group_f5",
+          "quantize_rows",
+          "modulate",
+          "residual_gated",
+          "qk_norm_rope",
+          "int8_gemm_group80"
+        ],
+        "int_product_exact_imma": true,
+        "int_product_exact_dp4a": true,
+        "int_product_exact_by_card": true,
+        "fp32_max_rel_err_imma": 4.722062620257322e-05,
+        "fp32_max_rel_err_dp4a": 4.722062620257322e-05,
+        "twin_q4_gelu0_bit_equal": true,
+        "twin_f5_gelu0_bit_equal": true,
+        "imma_vs_dp4a_group_gelu0_max_diff": 0.0,
+        "twin_q4_gelu1_bit_equal": true,
+        "twin_f5_gelu1_bit_equal": true,
+        "imma_vs_dp4a_group_gelu1_max_diff": 0.0,
+        "modulate_float16_bit_equal": true,
+        "residual_gated_float16_bit_equal": true,
+        "modulate_float32_bit_equal": true,
+        "residual_gated_float32_bit_equal": true,
+        "qk_norm_max_diff_against_eager": 0.0,
+        "quantize_rows_g0_float16_equals_torch": true,
+        "quantize_rows_g0_float32_equals_torch": true,
+        "quantize_rows_g0_bfloat16_equals_torch": true,
+        "quantize_rows_g128_float16_equals_torch": true,
+        "quantize_rows_g128_float32_equals_torch": true,
+        "quantize_rows_g128_bfloat16_equals_torch": true,
+        "fork_int8mm_ready": [
+          true,
+          "",
+          "triton"
+        ],
+        "fork_group80_loaded": true,
+        "fork_group_cuda_check_by_tile": {
+          "0": true,
+          "1": true,
+          "2": true,
+          "3": true,
+          "4": true,
+          "6": true
+        },
+        "fork_self_check_cuda_gemm": [
+          true,
+          ""
+        ],
+        "peak_card_mib": 31
+      }
+    }
+  }
+}

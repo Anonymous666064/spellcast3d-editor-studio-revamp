@@ -1,0 +1,74 @@
+-------------------------------------------------------------------------------
+What:
+
+	A one-click installer for Microsoft Trellis.2
+	
+	You need an NVIDIA graphics card with 8 GB of video memory (GTX 10xx or newer, driver 570+),
+	16 GB of RAM and about 92 GB of free disk space. Nothing else to install.
+
+	The first launch downloads the AI tools (about 55 GB), so it takes a while.
+	Later launches start within seconds.
+
+-------------------------------------------------------------------------------
+Launch:
+
+	Unzip into a short place, for example  C:\spellcast3d
+	(not the Desktop or Downloads; avoid  &  %  !  in the folder's path)
+
+	Then go into the 'run-browser' folder and double click:
+
+		-  run-spellcast3d.bat
+
+	Your browser opens by itself. 
+	If it doesn't, open Chrome or Edge and type  127.0.0.1:7770	into the url, as if it was a website.
+
+	The first launch shows a CALIBRATING notice: close heavy programs (games, Blender, videos)
+	and press Enter. You can start working while the tools install in the background.
+
+	Keep the black window open while you work. Close it when you're done.
+
+-------------------------------------------------------------------------------
+Linux:
+
+	On Linux:   sudo apt install git curl unzip build-essential
+	then, in the spellcast3d folder:   ./run-browser/run-spellcast3d.sh
+
+-------------------------------------------------------------------------------
+Update:
+
+	To update to the newest version, close Spellcast3D, then double click:
+
+		-  tools\update.bat          (Linux:  tools/update.sh)
+
+	Your projects and AI models are kept.
+
+-------------------------------------------------------------------------------
+Save:
+
+	Your work is in the 'projects' folder. Models you save go to the 'exports' folder.
+	To use Forge Neo instead of the built-in image generator, open spellcast3d-config.ini.
+
+-------------------------------------------------------------------------------
+Debug:
+
+	If something is broken:
+
+		1) read the black window: it says what happened. Then start again:
+		   finished downloads are kept.
+
+		2) the logs are in  code\logs  (install.log for installing and updating).
+
+		3) if nothing helps, delete the folder  code\venvs  and start again.
+		   Your projects and AI models are kept.
+
+-------------------------------------------------------------------------------
+
+Any questions? Join the Discord: https://discord.gg/yg4dABJpyZ
+
+
+Igor Aherne
+
+https://spellcast3d.com
+Discord: https://discord.gg/yg4dABJpyZ
+
+December 2026

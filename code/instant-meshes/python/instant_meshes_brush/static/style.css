@@ -1,0 +1,824 @@
+/*
+    style.css: the viewer's own chrome.
+
+    The palette follows the desktop application -- a 0x2d2d30 stage with a
+    slightly lighter panel -- so an embedded viewport does not look like a
+    different program from the one the screenshots show.  Nothing here depends
+    on the host page's stylesheet, and nothing leaks out of the iframe.
+*/
+
+:root {
+    --stage: #2d2d30;
+    --panel: #26262a;
+    --panel-edge: #3a3a40;
+    --raised: #34343a;
+    --raised-hover: #3e3e46;
+    --text: #d8d8dd;
+    --muted: #8b8b94;
+    --accent: #4a78d0;
+    --accent-hot: #5a88e0;
+    /* The one button that produces a file rather than changing the model. */
+    --go: #3f8f5f;
+    --go-hot: #4aa26d;
+    --danger: #d06a5a;
+    --focus: #7aa3f0;
+    /* Wide enough for three view buttons with their shortcut keys on them,
+       and for four option toggles across one row -- with the scrollbar out,
+       which takes another eight pixels off the widest of them. */
+    --panel-width: 252px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--stage);
+    color: var(--text);
+    font: 12px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+#app {
+    display: flex;
+    height: 100%;
+}
+
+/* A host page that keeps its own controls on the left docks ours on the
+   right (?panel=right), so the two never sandwich the model between them. */
+html[data-panel="right"] #app {
+    flex-direction: row-reverse;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Control panel                                                      */
+/* ------------------------------------------------------------------ */
+
+#panel {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 var(--panel-width);
+    min-width: 0;
+    background: var(--panel);
+    border-right: 1px solid var(--panel-edge);
+}
+
+html[data-panel="right"] #panel {
+    border-right: 0;
+    border-left: 1px solid var(--panel-edge);
+}
+
+#panel-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--panel-edge);
+}
+
+.brand {
+    flex: 1;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+/* The panel is the only scrollable region: the stage must never scroll away,
+   which is what made the controls unreachable when they lived on the host page.
+   Its sections are laid out as a column whose spare height goes into the gaps
+   between them, so Output mesh sits on the floor and the rest are spread. */
+#panel-scroll {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    padding: 14px 0 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+#panel-scroll::-webkit-scrollbar {
+    width: 9px;
+}
+
+#panel-scroll::-webkit-scrollbar-thumb {
+    background: #44444c;
+    border-radius: 5px;
+}
+
+/* A section is exactly as tall as what is in it; the air between them belongs
+   to the gaps below, which is what lets the spare height be shared out rather
+   than landing wherever the last section happens to end. */
+.block {
+    flex: 0 0 auto;
+    padding: 0 12px;
+}
+
+/* The space between two sections, and the rule drawn across the middle of it.
+   A flex item rather than a border, so the leftover panel height divides
+   equally between the gaps instead of collecting under the last section --
+   and the rule stays centred in whatever height each one ends up with.
+   It never shrinks: a panel too short for its contents scrolls instead. */
+.gap {
+    flex: 1 0 36px;
+    margin: 0;
+    border: 0;
+    background:
+        linear-gradient(
+            var(--panel-edge) 0 0
+        )
+        no-repeat center / 100% 1px;
+}
+
+/* Host mode: the button that hands the result to the page, under the scroll. */
+#panel-foot {
+    flex: 0 0 auto;
+    padding: 10px 12px 12px;
+    border-top: 1px solid var(--panel-edge);
+}
+
+#panel-foot #output-stats {
+    margin: 6px 0 0;
+}
+
+/* Host mode: the page brings the model and chooses the file it becomes. */
+html[data-export="host"] #btn-open,
+html[data-export="host"] #format {
+    display: none;
+}
+
+.block h2 {
+    margin: 0 0 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.explain {
+    margin: -2px 0 8px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Controls                                                           */
+/* ------------------------------------------------------------------ */
+
+button,
+select,
+input[type="number"] {
+    font: inherit;
+    color: var(--text);
+    background: var(--raised);
+    border: 1px solid var(--panel-edge);
+    border-radius: 4px;
+    padding: 5px 8px;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:hover:not(:disabled),
+select:hover {
+    background: var(--raised-hover);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
+}
+
+button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 600;
+}
+
+button.primary:hover:not(:disabled) {
+    background: var(--accent-hot);
+}
+
+/* Export writes a file; everything else changes the model on screen. A hue of
+   its own is the cheapest way to say that it is not one more setting. */
+button.go {
+    background: var(--go);
+    border-color: var(--go);
+    font-weight: 600;
+}
+
+button.go:hover:not(:disabled) {
+    background: var(--go-hot);
+}
+
+/* The host page is working on what the button handed it. Disabled, but not
+   faded like a button that cannot be used: this one is in use. */
+button.go.busy:disabled {
+    opacity: 0.85;
+    cursor: progress;
+}
+
+button.go.busy::before {
+    content: "";
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-right: 8px;
+    vertical-align: -1px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    button.go.busy::before {
+        animation-duration: 2.4s;
+    }
+}
+
+/* The two ends of the workflow: the way in and the way out. They carry the
+   section they head rather than sitting in a list of equals. */
+button.hero {
+    padding: 15px 10px;
+    font-size: 13px;
+    border-radius: 5px;
+}
+
+button.wide,
+select,
+input[type="range"] {
+    display: block;
+    width: 100%;
+}
+
+button.wide {
+    margin-bottom: 6px;
+}
+
+button.wide:last-child {
+    margin-bottom: 0;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.row.split {
+    margin-bottom: 6px;
+}
+
+.row.split > button {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+/* Two buttons that behave as one control: exactly one is always chosen. */
+.segmented {
+    display: flex;
+    margin-bottom: 8px;
+}
+
+.segmented > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 5px 3px;
+    border-radius: 0;
+    font-size: 10.5px;
+    white-space: nowrap;
+}
+
+.segmented .label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.segmented > button:first-child {
+    border-radius: 4px 0 0 4px;
+}
+
+.segmented > button:last-child {
+    /* Pulled over its neighbour's border so the pair shares one divider. */
+    margin-left: -1px;
+    border-radius: 0 4px 4px 0;
+}
+
+/* Colour alone, as on the brush buttons: bolding the selected one widens its
+   label past the third of the row it has, and "Result UV" ellipsises. */
+.segmented > button[aria-checked="true"] {
+    position: relative;
+    z-index: 1;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.segmented > button[aria-checked="true"]:hover {
+    background: var(--accent-hot);
+}
+
+/* Filename and size under the Import button: the name takes what is left. */
+#mesh-line {
+    gap: 8px;
+    margin-top: 7px;
+    font-size: 11px;
+}
+
+#mesh-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text);
+}
+
+#mesh-stats {
+    flex: 0 0 auto;
+}
+
+/* Sits at the far end of the stroke row, so the two counts that describe the
+   field -- what you drew, what came of it -- read as one line. */
+#singularity-count {
+    flex: 0 0 auto;
+    font-size: 11px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* The UV chunk count is a value, not a label, so it keeps the panel's normal
+   text colour while the word beside it stays muted like every other caption. */
+#uv-charts {
+    flex: 0 0 auto;
+    color: var(--text);
+}
+
+/* Directly under the button that produced it, at the end of the row so it
+   lines up with every other value in the panel. */
+#output-stats {
+    margin-top: 6px;
+    font-size: 11px;
+    text-align: right;
+}
+
+.link-button {
+    background: none;
+    border: 0;
+    padding: 2px 4px;
+    color: var(--accent-hot);
+    text-decoration: underline;
+}
+
+.link-button:hover:not(:disabled) {
+    background: none;
+    color: #8fb4ff;
+}
+
+.field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 7px 0 5px;
+}
+
+.field > span,
+.field > label {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: var(--muted);
+}
+
+.field input[type="number"],
+.field select {
+    width: 78px;
+    flex: 0 0 auto;
+}
+
+/* Two controls sharing a row leave the label less, so both give some back. */
+.field > input[type="number"]:has(+ select) {
+    width: 56px;
+}
+
+.field > input[type="number"] + select {
+    width: 62px;
+    padding-right: 2px;
+}
+
+/* Pushes a control to the far end of its row. Written to out-specify the
+   shorthand margins the controls themselves set, whatever order they load in. */
+.row > .push {
+    margin-left: auto;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 5px 0;
+    cursor: pointer;
+}
+
+.check input {
+    accent-color: var(--accent);
+    margin: 0;
+}
+
+/* A checkbox that cannot affect anything right now -- the field grid while the
+   output mesh is showing -- reads as unavailable rather than as broken. */
+.check:has(input:disabled) {
+    opacity: 0.45;
+    cursor: default;
+}
+
+input[type="range"] {
+    accent-color: var(--accent);
+    margin: 2px 0 8px;
+}
+
+.muted {
+    margin: 6px 0 0;
+    color: var(--muted);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 8px;
+    margin: 8px 0 0;
+    font-size: 11px;
+}
+
+.stats dt {
+    color: var(--muted);
+}
+
+.stats dd {
+    margin: 0;
+    text-align: right;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Tools                                                              */
+/* ------------------------------------------------------------------ */
+
+.tools {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-bottom: 8px;
+}
+
+.tool {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    text-align: left;
+}
+
+.tool .label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Shortcut badge, on the brushes and on the view buttons alike. */
+kbd {
+    flex: 0 0 auto;
+    padding: 0 4px;
+    border: 1px solid var(--panel-edge);
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.25);
+    font: inherit;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+[aria-checked="true"] > kbd {
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #fff;
+}
+
+.tool svg {
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.35;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tool svg .fill {
+    fill: currentColor;
+    stroke: none;
+}
+
+.tool[aria-checked="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+/* A pressed button stays pressed under the pointer. Without this the generic
+   `button:hover` is the more specific rule and the selected brush turns grey
+   the moment you move back over it, which reads as having lost the selection. */
+.tool[aria-checked="true"]:hover {
+    background: var(--accent-hot);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Option toggles                                                     */
+/* ------------------------------------------------------------------ */
+
+/* Four settings of one kind across one row: they all change how the field is
+   solved, and four checkboxes down the panel spent four rows saying it. */
+.toggles {
+    display: flex;
+    gap: 3px;
+    margin: 8px 0;
+}
+
+.toggle {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 4px 2px;
+    font-size: 10px;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.toggle[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 600;
+}
+
+.toggle[aria-pressed="true"]:hover {
+    background: var(--accent-hot);
+}
+
+/* The imported file's own texture maps: None, All, one button per kind of map.
+   Sized like the field toggles below, since they are the same kind of control
+   -- a row of small choices -- but only one of them is ever on. Each button is
+   as wide as its name and the row wraps, so "Base colour" never ellipsises. */
+.textures {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-top: 7px;
+}
+
+.texture {
+    flex: 1 1 auto;
+    min-width: 42px;
+    padding: 4px 5px;
+    font-size: 10px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.texture[aria-checked="true"],
+.texture[aria-checked="true"]:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+/* The server's guess about what this map is was a weak one. */
+.texture .unsure {
+    margin-left: 2px;
+    font-weight: 700;
+    color: #e0b050;
+}
+
+.texture[aria-checked="true"] .unsure {
+    color: #ffe2a0;
+}
+
+/* A map button with its preview-only correction fused to its right edge. */
+.texture-pair {
+    display: flex;
+    flex: 1 1 auto;
+}
+
+.texture-pair > .texture {
+    border-radius: 4px 0 0 4px;
+}
+
+.texture-option {
+    flex: 0 0 auto;
+    margin-left: -1px;
+    padding: 4px 4px;
+    border-radius: 0 4px 4px 0;
+    font-size: 9px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.texture-option[aria-pressed="true"],
+.texture-option[aria-pressed="true"]:hover {
+    background: #6a5a2a;
+    border-color: #8a7432;
+    color: #fff;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Stage                                                              */
+/* ------------------------------------------------------------------ */
+
+#stage {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+/* Files dragged over the viewer: the drop will be imported. */
+#stage.dropping::after {
+    content: "Drop to import";
+    position: absolute;
+    inset: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed var(--focus);
+    border-radius: 8px;
+    background: rgba(74, 120, 208, 0.12);
+    color: var(--text);
+    font-size: 15px;
+    pointer-events: none;
+}
+
+#view,
+#overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* The preview polyline is drawn above the scene but must never swallow the
+   pointer events the brush tools listen for. */
+#overlay {
+    pointer-events: none;
+}
+
+/* Everything the user reads rather than presses, stacked into the corner the
+   model rarely occupies.  A full-width status bar used to sit along the bottom;
+   it cost a row of stage height to say what fits here beside the model. */
+#readout {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    /* A stroke drawn across this corner has to reach the canvas underneath. */
+    pointer-events: none;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+
+/* With the panel on the right the readout follows it into the bottom-right
+   corner, so what the brush does is still read right beside where it is
+   chosen. */
+html[data-panel="right"] #readout {
+    align-items: flex-end;
+    text-align: right;
+}
+
+#readout p {
+    margin: 0;
+    max-width: 100%;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#status {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 11px;
+}
+
+#tool-name {
+    flex: 0 0 auto;
+    font-weight: 600;
+    color: var(--text);
+}
+
+#tool-name::after {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: 9px;
+    margin-left: 8px;
+    vertical-align: baseline;
+    background: var(--panel-edge);
+}
+
+#status-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#status-text.error {
+    color: var(--danger);
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--muted);
+}
+
+.dot.online {
+    background: #4caf50;
+}
+
+.dot.offline {
+    background: var(--danger);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Hover help                                                         */
+/* ------------------------------------------------------------------ */
+
+#tip {
+    position: fixed;
+    z-index: 10;
+    max-width: 290px;
+    padding: 7px 10px;
+    border-radius: 5px;
+    background: #16161a;
+    border: 1px solid var(--panel-edge);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    color: var(--text);
+    font-size: 11.5px;
+    line-height: 1.5;
+    pointer-events: none;
+    /* Hints are set as text, so a blank line in one has to survive as one. */
+    white-space: pre-line;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Narrow embeds                                                      */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 720px) {
+    :root {
+        --panel-width: 196px;
+    }
+
+    .tool .label {
+        font-size: 11px;
+    }
+
+    /* The view buttons need every pixel for their names here; the keys still
+       work, and the hint still names them. */
+    .seg kbd {
+        display: none;
+    }
+
+    /* The tool help is the first thing to go: it is the longest thing on
+       the status line and the one a returning user needs least. */
+    #status-text {
+        display: none;
+    }
+}

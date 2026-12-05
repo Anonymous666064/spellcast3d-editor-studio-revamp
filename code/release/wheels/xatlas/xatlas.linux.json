@@ -1,0 +1,34 @@
+{
+  "wheel": "xatlas-0.0.11+spellcast3d.2-cp311-cp311-linux_x86_64.whl",
+  "sha256": "25079f2fb7a5977315e731eb3d05610aee4c9e7fa959559b782286ea9894bfbf",
+  "size_bytes": 246692,
+  "sources": [
+    {"repo": "https://github.com/IgorAherne/xatlas-python", "branch": "spellcast3d", "commit": "17a9ebf2ddd7dbd119b0d257ad150f2b2f2ee28a"},
+    {"repo": "https://github.com/IgorAherne/xatlas", "path": "extern/xatlas", "commit": "e71b24a0fce9fbd670be2afb8798184538d00e46"},
+    {"repo": "https://github.com/pybind/pybind11", "path": "extern/pybind11", "commit": "a2e59f0e7065404b44dfe92a28aca47ba1378dc4"}
+  ],
+  "architectures": {"cuda": "none (CPU only)", "host": "x86-64 baseline (no -march / -mavx in any compile command)"},
+  "toolchain": {
+    "os": "Ubuntu 22.04.5", "glibc": "2.35", "gcc": "11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04.3)", "binutils": "2.38",
+    "cmake": "3.22.1", "ninja": "1.10.1", "python": "CPython 3.11.18 (python-build-standalone)",
+    "build_deps": {"scikit-build-core": "1.0.3", "packaging": "26.3", "pathspec": "1.1.1"}
+  },
+  "build_command": "build_xatlas_linux.sh <out> <work>  ->  python -m pip wheel <clone> --no-deps --isolated -v -w <work>/wheel-out -C build-dir=<work>/build -C build.verbose=true",
+  "env": {"CC": "gcc", "CXX": "g++", "PIP_CONSTRAINT": "code/release/build-constraints.txt", "PIP_BUILD_CONSTRAINT": "code/release/build-constraints.txt"},
+  "build_seconds": 129,
+  "patches": [],
+  "verification": {
+    "extension": "xatlas.cpython-311-x86_64-linux-gnu.so, 537344 bytes",
+    "needed": ["libstdc++.so.6", "libm.so.6", "libgcc_s.so.1", "libc.so.6", "ld-linux-x86-64.so.2"],
+    "ldd": "all found (system libraries only)",
+    "max_symbol_versions": {"GLIBC": "2.34", "GLIBCXX": "3.4.30", "CXXABI": "1.3.13", "GCC": "3.3.1"},
+    "max_symbol_versions_note": "GLIBCXX_3.4.30 is std::condition_variable::wait as the build machine's libstdc++ (GCC 12's) exports it: the wheel needs GCC 12's libstdc++ or newer and glibc 2.34 or newer",
+    "host_code": {"instructions": 94261, "vex_or_avx": 0, "avx2": 0, "fma": 0, "bmi2": 0, "f16c": 0},
+    "tests": {
+      "venv": "fresh, code/spellcast/install/requirements-imesh.txt + pytest 9.1.1 + scipy 1.15.3, then this wheel and instant_meshes_brush with --no-deps",
+      "repo_tests": "xatlas-python/tests: 4 passed",
+      "unwrap": "tests/data/00190663.obj (18,654 vertices, 32,668 faces) with xatlas.parametrize: 19,304 vertices out, 70 charts, atlas 1057 x 1057, every check passed; 1.01 s on the quiet machine (two runs; 10.2 s while three CUDA builds held the build machine's CPU share)",
+      "against_the_windows_wheel": "the same mesh with 0.0.11+spellcast3d.2 win_amd64 on the PC: vmapping and indices equal bit for bit, the same 70 charts, atlas size and UV area (0.710733 / 0.710734); the UV coordinates differ at 4,194 of 19,304 vertices (some charts are packed at other places): the two builds do not give byte-identical atlases"
+    }
+  }
+}

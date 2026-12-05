@@ -1,0 +1,65 @@
+{
+  "wheel": "pixal3d_kernels-0.2.1-cp39-abi3-win_amd64.whl",
+  "sha256": "2b52385f1d046381732fe476e032fe2650f56236ee8ed41c2707feb33bfd5b37",
+  "size_bytes": 3401013,
+  "built": "2026-11-08T15:51:12+00:00",
+  "build_seconds": 34,
+  "source": {
+    "path": "C:\\_myDrive\\repos\\spellcast3d\\code\\pixal3d\\pixal3d_kernels",
+    "commit": "7956031139345fe64103917cb322de5b936f87ab",
+    "branch": "master",
+    "uncommitted_files_sha256": {
+      "README.md": "971d867f2bc4be371a37c4b546d5db33f309ac904dd5fba1a3adfa3bebc31910",
+      "csrc/int8_gemm.h": "c16a5f5ff73c7fce4c756b0eb376413bfaad4c59874d459328c91441cf8b2bf6",
+      "csrc/int8_gemm_dp4a_twins.cu": "b25c62e7f6c1a498d337255b75fd9d998da309a53adcf52801e46a32489bbf60",
+      "csrc/ops.cpp": "dbec5bce4a326402e0ac51da40f6521dd2d6a373c833cbbd2ed9d948da7fb9fb",
+      "pixal3d_kernels/__init__.py": "d89007bc1ce6597c7bbf1fef7d75443046fab330138317c4aae4ec3b8640fdf7",
+      "setup.py": "dc7572396abf419f06dd36e5d09821387916a6845d866d72b21af2becd15eea5"
+    },
+    "uncommitted_files_note": "recomputed after the build (the build's own list missed the first status line); the files unchanged since"
+  },
+  "what_for": "0.2.0 plus Spellcast3D round O's twins of the dp4a GEMM (int8_gemm_group_q4 / _f5, the shipped kernel's bits with other code shapes, raced at install by the fork's int8mm.py through old_cards' calibration step)",
+  "build": {
+    "command": "C:\\_myDrive\\repos\\spellcast3d\\release\\cache\\wheels\\build\\round-o-pascal-wheels\\kernels\\venv\\Scripts\\python.exe -m pip wheel C:\\_myDrive\\repos\\SPELLC~1\\release\\cache\\wheels\\build\\ROUND-~4\\kernels\\src --no-deps --no-build-isolation --disable-pip-version-check -v -w C:\\_myDrive\\repos\\spellcast3d\\release\\cache\\wheels\\build\\round-o-pascal-wheels\\kernels\\wheel-out",
+    "env": {
+      "CUDA_HOME": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.8",
+      "CUDA_PATH": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.8",
+      "DISTUTILS_USE_SDK": "1",
+      "MAX_JOBS": "6",
+      "NVCC_THREADS": "1",
+      "CUDA_VISIBLE_DEVICES": "-1",
+      "TORCH_CUDA_ARCH_LIST": "6.1;7.0;7.5;8.0;8.6;8.9;9.0;12.0+PTX"
+    },
+    "tools": {
+      "python": "3.11.9",
+      "torch": "2.8.0+cu128 (CUDA 12.8)",
+      "setuptools": "80.9.0",
+      "wheel": "0.45.1",
+      "nvcc": "12.8 V12.8.93",
+      "vctools": "14.44.35207"
+    }
+  },
+  "cuobjdump": {
+    "pixal3d_kernels/_C.pyd": {
+      "sass_sm": [
+        "sm_61",
+        "sm_70",
+        "sm_75",
+        "sm_80",
+        "sm_86",
+        "sm_89",
+        "sm_90",
+        "sm_120"
+      ],
+      "ptx_compute": [
+        "sm_120"
+      ]
+    }
+  },
+  "wheel_files": 6,
+  "previous": "pixal3d_kernels-0.2.0-cp39-abi3-win_amd64.whl",
+  "against_previous": {
+    "summary": "448 kernels identical to 0.2.0's at every architecture, 56 new (the 7 dp4a twin kernels x 8 architectures), the same file list; __init__.py differs (the twins' fake registrations)",
+    "record": "code/logs/profiling/pixal3d-lowmem/round-o/pascal-kernels/compare-kernels-0.2.0-0.2.1.json"
+  }
+}

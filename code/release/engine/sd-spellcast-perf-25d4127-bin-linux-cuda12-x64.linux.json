@@ -1,0 +1,74 @@
+{
+  "name": "sd-spellcast-perf-25d4127-bin-linux-cuda12-x64.zip",
+  "size": 358157369,
+  "sha256": "4a145942b5bf05e97ebc59d4995dc9ec392efb27903c82dd7a3f95b2dfccba78",
+  "tag": "spellcast-perf-25d4127",
+  "commit": "25d412700bd616e4a9118abe6c5b42498de038f4",
+  "ggml_commit": "a7c45a7573f85e7032c1cf5da02dcc2ff2b0230b",
+  "files": {
+    "SPELLCAST-BUILD.txt": [1090, "3f5a61c284ca8c0175489241a2f962a988bc3372dd4695720614a65240e64835"],
+    "ggml.txt": [1078, "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"],
+    "libggml-base.so": [932856, "fe524a7ff6338a1b2ccf48de05e95ea8ecc06b18cd30c74f9726e3ba9700acce"],
+    "libggml-cpu-alderlake.so": [1134112, "ef4c687d9ef212bf80b30d6affeb30a8cafac938aa8287be97e014189831a6d9"],
+    "libggml-cpu-cannonlake.so": [1199752, "4d6bc0e859033e74eb925e35c1084163e9ed542a3b8b91b6d87d8eb6f87d1e51"],
+    "libggml-cpu-cascadelake.so": [1191560, "3b26f83d8fe6858977e51e90d68bdffa0cd724aa9b524893cd901f199dab9d09"],
+    "libggml-cpu-cooperlake.so": [1191560, "8135fe82c6e3bc3eda852ac849f3ff3061a8b610c622e42f6d53c9f6e7633966"],
+    "libggml-cpu-haswell.so": [1138208, "d206a407b89b4cdeb697c72573cd1e9d7ead11446104c0b0f42762f1a310fb69"],
+    "libggml-cpu-icelake.so": [1191560, "87409177c8a86b16aebc797c2ed64c5f4b33bfdbd8dde6a499a1c5c4a67fe735"],
+    "libggml-cpu-ivybridge.so": [1080680, "74f559259b1eedbc8a09f9427b7091011bf9f21c6f7e323abf7e8a7525a86393"],
+    "libggml-cpu-piledriver.so": [1080680, "c169b59191089c9814ba218a1f436f13a3fe4acb7814fb2b1046d1984357de98"],
+    "libggml-cpu-sandybridge.so": [1088872, "c7236e6c0b33a50f28eb16f00995e5696a8aa1387eed69db38febc4b599ea06f"],
+    "libggml-cpu-sapphirerapids.so": [1457944, "c140c4bd1275e7d92f48634d4415e16cd2c24d7fecba5bf8fa051c71cbf78d0a"],
+    "libggml-cpu-skylakex.so": [1199752, "1b63f4202629385af649627330581830747cdbb0fbbc3d23ed8bad367385244f"],
+    "libggml-cpu-sse42.so": [1006824, "32fb1b80ffb19b17e572948f1d5ce1e5f58115fcd9b6fd7693cce54d9e4d734d"],
+    "libggml-cpu-x64.so": [1002904, "c845cbd6890504f21d1fc2a152b7f926f39d4438e2708958ccd2f4876d8060fb"],
+    "libggml-cpu-zen4.so": [1191560, "3adc2503b2616f25695eafecb393e4e8efa72f1646ac28b78b48816ce378288f"],
+    "libggml-cuda.so": [358855400, "65f2ac3b97d74cb3f8f583cd3a22482e0ff699f5297fd96a16ad5c32ec490c5c"],
+    "libggml.so": [55184, "ecca641a6c2848776b449c8d450dcf2761d85cdd7ddee99e411738288c2b4ea6"],
+    "libstable-diffusion.so": [39918816, "c933e776f7a61bd795964879e4ab563e53f56b92d56fbd9cfc5e2adff955257f"],
+    "sageattention.txt": [11357, "178f46f58127373d449565589a32c2b5b60c082934618c17b7ce6890c61ef394"],
+    "sd-cli": [1323208, "991ff6c9533c3319e97e3dda621ab8d37ab950f142554adfd4b18ebba5ae806c"],
+    "sd-server": [1921520, "e0e5f647643d851d0a9a81a447b1107d2510276394290c32c7ac348a2fb6293f"],
+    "stable-diffusion.cpp.txt": [1062, "b53fa08f515cb5a6fff7b9fd8fcd0961a4b80df29d74372d25e1f9171aa042ee"]
+  },
+  "zip_modes": "0755 on every .so, sd-cli and sd-server, 0644 on the four texts (Unix host attributes; Python's zipfile does not restore them: the installer must chmod sd-cli and sd-server)",
+  "toolchain": {"os": "Ubuntu 22.04.5", "glibc": "2.35", "gcc": "11.4.0", "binutils": "2.38", "nvcc": "12.8.93", "cmake": "3.22.1", "ninja": "1.10.1"},
+  "build_command": "JOBS=14 build_engine_linux.sh <out> <work>",
+  "build_seconds": 7752,
+  "build_seconds_note": "on a machine limited to 7.68 CPU cores, shared with other CUDA builds",
+  "patches": [],
+  "architectures": {
+    "cmake_cuda_architectures": "61;70;75;80;86;89;90;100;120",
+    "cuobjdump_sass": {"sm_61": 149, "sm_70": 149, "sm_75": 149, "sm_80": 149, "sm_86": 149, "sm_89": 149, "sm_90": 149, "sm_100": 149, "sm_120a": 149},
+    "cuobjdump_ptx": "the same nine, 149 images each",
+    "same_as_windows": "cuobjdump of the installed Windows ggml-cuda.dll lists the same nine names and 149 + 149 images each (ggml's CMake turns 120 into 120a)"
+  },
+  "linking": {
+    "rpath": "DT_RPATH $ORIGIN on all 22 binaries (searched before LD_LIBRARY_PATH and the system's library cache)",
+    "sonames": "libggml.so, libggml-base.so, libstable-diffusion.so (no versioned names, no links)",
+    "needed_outside_the_folder": ["libcudart.so.12", "libcublas.so.12", "libcublasLt.so.12", "libcuda.so.1 (the driver's; libggml-cuda.so and libstable-diffusion.so)", "libgomp.so.1 (libggml-base.so and every libggml-cpu-*.so)", "libstdc++.so.6", "libgcc_s.so.1", "libm.so.6", "libc.so.6", "ld-linux-x86-64.so.2"],
+    "max_symbol_versions": {"GLIBC": "2.34", "GLIBCXX": "3.4.30 (libggml-cuda.so, libstable-diffusion.so, sd-server; the others 3.4.29 or lower)", "CXXABI": "1.3.13", "GOMP": "4.5"}
+  },
+  "host_code": {
+    "no_avx_at_all": ["libggml-base.so", "libggml.so", "libggml-cuda.so", "libstable-diffusion.so", "sd-cli", "sd-server", "libggml-cpu-x64.so", "libggml-cpu-sse42.so"],
+    "avx_only": ["libggml-cpu-sandybridge.so"],
+    "avx_f16c": ["libggml-cpu-ivybridge.so"],
+    "avx_f16c_fma": ["libggml-cpu-piledriver.so"],
+    "avx2_and_more": ["haswell", "alderlake", "skylakex", "cannonlake", "cascadelake", "icelake", "cooperlake", "zen4", "sapphirerapids"]
+  },
+  "load_test": {
+    "how": "the zip unpacked with unzip, libcudart.so.12 / libcublas.so.12 / libcublasLt.so.12 symlinked from a fresh venv's nvidia-cuda-runtime-cu12==12.8.90 and nvidia-cublas-cu12==12.8.4.1, LD_LIBRARY_PATH unset",
+    "ldd": "nothing 'not found' in any of the 22 binaries; the folder's CUDA links are taken although the build machine's library cache also lists a CUDA toolkit",
+    "python_cwd_in_folder": "sd_commit() = 25d4127; sd_list_devices: CUDA0 NVIDIA GeForce RTX 4060 Ti, CPU; CUDA backend and libggml-cpu-haswell.so loaded",
+    "python_other_cwd": "the library loads and answers its commit, but lists no device: ggml looks for its backends in the executable's folder and the current folder, so the launcher's chdir into the folder is required (it does that)",
+    "sd_cli": "--help exit 0 from the folder and from /; sd-server --help exit 0"
+  },
+  "picture": {
+    "what": "Qwen-Image 2.1 Turbo Q4_K_M, Qwen3-VL-8B UD-Q4_K_XL, the VAE (the installer's pins, SHA-256 checked), 1024 x 1024, the launcher's 8 fixed sigmas, euler, cfg 1, --diffusion-fa, --params-backend *=cpu --max-vram -1 --mmap, SD_PIN_PARAMS=diffusion, seed 4242",
+    "gpu": "NVIDIA GeForce RTX 4060 Ti 16 GB (sm_89)",
+    "seconds_per_step": "1.04 - 1.05 (steps 2 - 8; the first step 6.9 - 7.9)",
+    "sampling_seconds": [15.48, 14.31], "decode_seconds": [2.99, 2.78], "generate_image_seconds": [21.49, 19.67],
+    "repeat": "two runs, the same PNG byte for byte",
+    "png": "chest-turbo-linux-4060ti.png"
+  }
+}

@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Output files
+output.glb
+autotune_cache.json
+calibration.json
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+tmp
+
+# Downloaded by install.py
+/MODELS
+/models
+# Wheels pulled from release mirrors at install time (too big for git).
+# The cp311 wheels committed under whl/ are deliberately kept.
+/whl/natten-*.whl
+/whl/flash_attn-*.whl

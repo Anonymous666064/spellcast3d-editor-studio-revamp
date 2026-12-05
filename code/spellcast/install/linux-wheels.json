@@ -1,0 +1,67 @@
+{
+ "cumesh": {
+  "file": "cumesh-0.0.1.post7+cu128torch2.8-cp311-cp311-linux_x86_64.whl",
+  "bytes": 14131647,
+  "sha256": "f9ea58d9f5715bb2c66f27df99533778b2b7b8dd0ba9cb5460b65311bf554bda"
+ },
+ "flash_attn": {
+  "file": "flash_attn-2.8.3+cu12torch2.8cxx11abiTRUE-cp311-cp311-linux_x86_64.whl",
+  "bytes": 256043372,
+  "sha256": "3d41b2fc55753faa7f45d6568ea73a96b96afb48b82994ab9b49bcbcb6c87588"
+ },
+ "flex_gemm": {
+  "file": "flex_gemm-0.0.1-cp311-cp311-linux_x86_64.whl",
+  "bytes": 533238,
+  "sha256": "4b002262bc36fef820fc0693d75fc5c15665168496164dc3aab3295729c06756"
+ },
+ "instant_meshes_brush": {
+  "file": "instant_meshes_brush-0.1.0-cp311-cp311-linux_x86_64.whl",
+  "bytes": 965434,
+  "sha256": "f58e33d1b3ac1cb87b3e4bce13a05687a7c145874c625f2560ee3099c6dd63ac"
+ },
+ "natten": {
+  "file": "natten-0.21.6+cu128torch2.8-cp311-cp311-manylinux_2_34_x86_64.manylinux_2_35_x86_64.whl",
+  "bytes": 253345839,
+  "sha256": "6b708acdb12585c628fc869d68138651f9438e43bdbcd9c784c3482d40606bf2"
+ },
+ "nvdiffrast": {
+  "file": "nvdiffrast-0.4.0+spellcast3d.1-cp311-cp311-linux_x86_64.whl",
+  "bytes": 4205112,
+  "sha256": "4a385b1850a050cb5b4d0e049daf2d3d08dd85406d3cb6aa635daf22269a4d28"
+ },
+ "nvdiffrec_render": {
+  "file": "nvdiffrec_render-0.0.0-cp311-cp311-linux_x86_64.whl",
+  "bytes": 1964431,
+  "sha256": "84f2d37788aae4446a33f9a841072b25f6bdc257bb6bac0a0d04de32ccf0e7bf"
+ },
+ "o_voxel": {
+  "file": "o_voxel-0.0.1-cp311-cp311-linux_x86_64.whl",
+  "bytes": 438315,
+  "sha256": "595764bc5f08de1300dffb67d9527a74ee2ba510abd43ff6bb20f2da98d149d8"
+ },
+ "pixal3d_kernels": {
+  "file": "pixal3d_kernels-0.2.1-cp39-abi3-linux_x86_64.whl",
+  "bytes": 3422879,
+  "sha256": "ae3a8799e774e641b7ae566a0e2f31afced44800825ce02cd4efb39a110bcfba"
+ },
+ "pyfqmr_triflow": {
+  "file": "pyfqmr_triflow-0.5.0+triflow-cp311-cp311-linux_x86_64.whl",
+  "bytes": 176299,
+  "sha256": "cd09e428f6925bcdd3d25e45e7529d66835b48b9901ec54fb4554413beb28d8e"
+ },
+ "sageattention": {
+  "file": "sageattention-2.2.0+cu128torch2.8.0.post9-cp39-abi3-linux_x86_64.whl",
+  "bytes": 21672902,
+  "sha256": "df25fae596f16f335236a6ffe56b4eb0575f4cba22dee572c5209a75e94e4975"
+ },
+ "torchsparse": {
+  "file": "torchsparse-2.1.0+cu128torch2.8-cp311-cp311-linux_x86_64.whl",
+  "bytes": 14137540,
+  "sha256": "4bc3dbe6ab0ed47c0a91dbc8cdc81fb8e40356b7c6af640aceb888def4ff18df"
+ },
+ "xatlas": {
+  "file": "xatlas-0.0.11+spellcast3d.2-cp311-cp311-linux_x86_64.whl",
+  "bytes": 246692,
+  "sha256": "25079f2fb7a5977315e731eb3d05610aee4c9e7fa959559b782286ea9894bfbf"
+ }
+}

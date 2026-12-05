@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Spellcast3D</title>
+  <link rel="icon" href="/static/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/static/shell.css">
+  <link rel="stylesheet" href="/static/stages.css">
+  <link rel="stylesheet" href="/static/stages-images.css">
+  <link rel="stylesheet" href="/static/stages-import.css">
+  <link rel="stylesheet" href="/static/stages-models.css">
+  <link rel="stylesheet" href="/static/stages-retopo.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/static/vendor/three/build/three.module.js",
+        "three/addons/": "/static/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+  <script>
+    // The page's program is a module script (app.js). When the browser cannot load it, or it stops before it has
+    // drawn the page, the reason is said here: a black page says nothing, and the hub's logs know nothing of it.
+    (() => {
+      const started = () => !!document.querySelector('#topbar > *');
+      let why = '';
+      let box = null;
+      const show = () => {
+        if (box || started()) return;
+        if (!document.body) {
+          document.addEventListener('DOMContentLoaded', show, { once: true });
+          return;
+        }
+        box = document.createElement('div');
+        box.id = 'no-start';
+        box.style.cssText = 'position:fixed;inset:0;z-index:9999;display:grid;place-content:center;padding:32px;'
+          + 'font:15px/1.7 system-ui,sans-serif;color:#e8eaf0;background:#0c0e12;text-align:center;white-space:pre-line';
+        box.textContent = `Spellcast3D\u2019s page could not start.\n${why}\n\n`
+          + 'Close Spellcast3D (its black window), start it again and reload this page with Ctrl+F5.\n'
+          + 'Still like this? Send a screenshot of this page to the Discord: discord.gg/yg4dABJpyZ';
+        document.body.append(box);
+        const gone = setInterval(() => {
+          if (!started()) return;
+          box.remove();
+          clearInterval(gone);
+        }, 500);
+      };
+      // At once for a script that did not load; anything else gets a moment, in case the page starts all the same.
+      const failed = (reason, atOnce) => {
+        if (started()) return;
+        why = why || reason;
+        setTimeout(show, atOnce ? 0 : 3000);
+      };
+      addEventListener('error', (e) => {
+        const file = e.target && (e.target.src || e.target.href);
+        if (file) failed(`The browser could not load ${file} or a file it needs.`, e.target.tagName === 'SCRIPT');
+        else failed(e.message || 'An error in the page\u2019s program.', false);
+      }, true);
+      addEventListener('unhandledrejection', (e) => failed(String((e.reason && e.reason.message) || e.reason), false));
+    })();
+  </script>
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <header id="topbar" class="topbar"></header>
+  <div id="notices" class="notices"></div>
+  <div id="app" class="app"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <noscript><p class="noscript">Spellcast3D needs JavaScript. Please enable it for this page.</p></noscript>
+</body>
+</html>

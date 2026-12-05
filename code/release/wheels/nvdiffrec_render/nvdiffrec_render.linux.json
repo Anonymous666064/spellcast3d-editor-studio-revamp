@@ -1,0 +1,192 @@
+{
+  "wheel": "nvdiffrec_render-0.0.0-cp311-cp311-linux_x86_64.whl",
+  "sha256": "84f2d37788aae4446a33f9a841072b25f6bdc257bb6bac0a0d04de32ccf0e7bf",
+  "size_bytes": 1964431,
+  "tags": [
+    "cp311-cp311-linux_x86_64"
+  ],
+  "build_seconds": 386,
+  "sources": {
+    "repo": "https://github.com/JeffreyXiang/nvdiffrec.git",
+    "branch": "renderutils",
+    "commit": "b296927cc7fd01c2ac1087c8065c4d7248f72da4",
+    "how": "git clone, checkout of the commit; built as committed"
+  },
+  "patches": [],
+  "torch_cuda_arch_list": "6.1;7.0;7.5;8.0;8.6;8.9;9.0;10.0;12.0+PTX",
+  "torch_cuda_arch_list_from": "no Windows sidecar: the list given for such wheels (the Windows wheel holds sm_52, 61, 75, 80, 86, 89, 90 + PTX of 90)",
+  "cuobjdump": {
+    "nvdiffrec_render/renderutils/_C.cpython-311-x86_64-linux-gnu.so": {
+      "sass_sm": [
+        "sm_61",
+        "sm_70",
+        "sm_75",
+        "sm_80",
+        "sm_86",
+        "sm_89",
+        "sm_90",
+        "sm_100",
+        "sm_120"
+      ],
+      "ptx_compute": [
+        "sm_120"
+      ],
+      "cubin_images": 45,
+      "ptx_images": 5
+    }
+  },
+  "toolchain": {
+    "os": "Ubuntu 22.04.5 LTS",
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.10) 2.35",
+    "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "nvcc": "Build cuda_12.8.r12.8/compiler.35583870_0",
+    "cuda_toolkit": "/usr/local/cuda-12.8",
+    "python": "3.11.18",
+    "torch": "2.8.0+cu128",
+    "torch_cuda": "12.8",
+    "setuptools": "80.9.0",
+    "wheel": "0.45.1",
+    "ninja": "1.13.2.git.kitware.jobserver-pipe-1"
+  },
+  "build": {
+    "script": "code/release/wheels/nvdiffrec_render/build_nvdiffrec_render_linux.sh",
+    "command": "python -m pip wheel . --no-deps --no-build-isolation --disable-pip-version-check -v -w <out>",
+    "env": {
+      "CUDA_HOME": "/usr/local/cuda-12.8",
+      "FORCE_CUDA": "1",
+      "MAX_JOBS": "12",
+      "CC": "gcc",
+      "CXX": "g++",
+      "CFLAGS": "-pthread -O3 -DNDEBUG -fwrapv",
+      "LDSHARED": "gcc -pthread -shared",
+      "LDCXXSHARED": "g++ -pthread -shared",
+      "unset": "CXXFLAGS CPPFLAGS LDFLAGS NVCC_PREPEND_FLAGS NVCC_APPEND_FLAGS",
+      "TORCH_CUDA_ARCH_LIST": "6.1;7.0;7.5;8.0;8.6;8.9;9.0;10.0;12.0+PTX",
+      "LIBRARY_PATH": "$CUDA_HOME/lib64/stubs (setup.py links -lcuda)"
+    }
+  },
+  "build_seconds_note": "wall time on a container held to 7.68 CPU cores and shared with another build at the time: not a figure to plan with",
+  "shared_objects": {
+    "nvdiffrec_render/renderutils/_C.cpython-311-x86_64-linux-gnu.so": {
+      "size_bytes": 5514336,
+      "sha256": "c80e826483dd3feae14702a727aeaf938350e7b887e0228f9c2133a8b445608c",
+      "needed": [
+        "libc10.so",
+        "libtorch_cpu.so",
+        "libtorch_python.so",
+        "libcudart.so.12",
+        "libc10_cuda.so",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "runpath": [],
+      "ldd_not_found": [],
+      "symbol_versions_max": {
+        "GLIBC": "2.32",
+        "GLIBCXX": "3.4.21",
+        "CXXABI": "1.3.9",
+        "GCC": "3.0"
+      },
+      "host_instructions": {
+        "total": 43549,
+        "scalar_float_sse2": 74,
+        "scalar_float_vex": 0,
+        "other_vex": 0,
+        "avx2": 0,
+        "fma": 0,
+        "bmi1": 0,
+        "bmi2": 0,
+        "avx512": 0,
+        "f16c": 0,
+        "movbe": 0,
+        "lzcnt_tzcnt": 0
+      }
+    }
+  },
+  "metadata": {
+    "Name": [
+      "nvdiffrec_render"
+    ],
+    "Version": [
+      "0.0.0"
+    ],
+    "Requires-Dist": [],
+    "Requires-Python": []
+  },
+  "wheel_files": 21,
+  "smoke": {
+    "test128": {
+      "ok": true,
+      "result": {
+        "xfm_points": 4.76837158203125e-07,
+        "xfm_vectors": 2.384185791015625e-07,
+        "lambert": 5.960464477539063e-08,
+        "frostbite_diffuse": 3.5762786865234375e-07,
+        "pbr_specular_rel": 5.433805563370697e-05,
+        "pbr_bsdf_rel": 2.6352141503593884e-05,
+        "image_loss": 0.0,
+        "diffuse_cubemap_of_constant_0.5_min_max": [
+          0.522981584072113,
+          0.557839572429657
+        ],
+        "specular_cubemap_shape": [
+          6,
+          16,
+          16,
+          3
+        ],
+        "cubemaps_finite": true,
+        "peak_card_mib": 8
+      }
+    },
+    "test126-plain": {
+      "ok": true,
+      "result": {
+        "xfm_points": 4.76837158203125e-07,
+        "xfm_vectors": 2.384185791015625e-07,
+        "lambert": 5.960464477539063e-08,
+        "frostbite_diffuse": 3.5762786865234375e-07,
+        "pbr_specular_rel": 5.433805563370697e-05,
+        "pbr_bsdf_rel": 2.6352141503593884e-05,
+        "image_loss": 0.0,
+        "diffuse_cubemap_of_constant_0.5_min_max": [
+          0.522981584072113,
+          0.557839572429657
+        ],
+        "specular_cubemap_shape": [
+          6,
+          16,
+          16,
+          3
+        ],
+        "cubemaps_finite": true,
+        "peak_card_mib": 8
+      }
+    },
+    "test126-cuda128rt": {
+      "ok": true,
+      "result": {
+        "xfm_points": 4.76837158203125e-07,
+        "xfm_vectors": 2.384185791015625e-07,
+        "lambert": 5.960464477539063e-08,
+        "frostbite_diffuse": 3.5762786865234375e-07,
+        "pbr_specular_rel": 5.433805563370697e-05,
+        "pbr_bsdf_rel": 2.6352141503593884e-05,
+        "image_loss": 0.0,
+        "diffuse_cubemap_of_constant_0.5_min_max": [
+          0.522981584072113,
+          0.557839572429657
+        ],
+        "specular_cubemap_shape": [
+          6,
+          16,
+          16,
+          3
+        ],
+        "cubemaps_finite": true,
+        "peak_card_mib": 8
+      }
+    }
+  }
+}

@@ -1,0 +1,508 @@
+{
+  "wheel": "cumesh-0.0.1.post7+cu128torch2.8-cp311-cp311-win_amd64.whl",
+  "sha256": "260cfca3c09cdde8feca7d05d8a99d62bb8a92b6398fe3f761cb75934298e2d8",
+  "size_bytes": 13971305,
+  "built": "2026-11-26T21:35:17+00:00",
+  "build_seconds": 539,
+  "sources": {
+    "fork": {
+      "repo": "https://github.com/IgorAherne/CuMesh.git",
+      "branch": "spellcast3d",
+      "commit": "189950a5f7b8024a1bd7db8870c07c2fb5f2fa2d",
+      "license": "MIT (Microsoft TRELLIS.2's CuMesh)"
+    },
+    "upstream": {
+      "repo": "https://github.com/JeffreyXiang/CuMesh.git",
+      "commit": "12289e1062f0603f2f0d0771b02e1395d247f26f",
+      "how": "merged into the fork's branch"
+    },
+    "cubvh": {
+      "repo": "https://github.com/JeffreyXiang/cubvh.git",
+      "commit": "ce92267a24ef6ad7d2c8ccbc2ae2c021a6597e70",
+      "how": "vendored as plain files in third_party/cubvh (the commit upstream's submodule pins)",
+      "license": "MIT (ashawkey/cubvh lineage; NVIDIA instant-ngp's BVH code under its licence, LICENSE_NVIDIA in the tree)"
+    },
+    "eigen": {
+      "repo": "https://gitlab.com/libeigen/eigen",
+      "commit": "e63d9f6ccb7f6f29f31241b87c542f3f0ab3112b",
+      "how": "the fork's submodule",
+      "license": "MPL-2.0 (headers only)"
+    },
+    "xatlas": {
+      "where": "third_party/xatlas in CuMesh's tree",
+      "license": "MIT"
+    }
+  },
+  "patches": {
+    "script": "code/release/wheels/cumesh/patch_cumesh_win.py",
+    "applied_to": "nothing at build time: the fork's commit is built as committed; the hunks are its commits' contents, and `patch_cumesh_win.py check` holds the commit equal to upstream + cubvh + the hunks",
+    "check": "equal: upstream 12289e106 + cubvh ce92267a2 + 62 hunks, file by file (README.md aside); eigen's link at e63d9f6cc",
+    "why": "the version (0.0.1.post7+cu128torch2.8) and no torch pin; cuBVH's build without Python's lock; cuBVH's card copy on demand (upload=False builds on the CPU only; upload(), release_device(), on_device; the queries upload first); fill_holes' chain in less card memory with the same tables bit for bit (get_edges: a DoubleBuffer sort, outputs of their exact length, its scratch freed; get_boundary_info and get_manifold_boundary_adjacency: counting iterators and exact outputs; fill_holes: the tables it no longer reads freed before the mesh buffers are extended), on upstream's stream handling; the ray-stab's inside test with an any-hit traversal (the same verdicts bit for bit); cuBVH's tree built on several threads (the same tree byte for byte); the ray-stab's inside test for any subset of a call's points (raystab_inside: each point's rays seeded from its index in the full query, the same verdicts bit for bit) and an any-hit ray_hits query (equal to ray_trace's hit >= 0); xatlas's chart growing and task scheduler faster (the same atlas byte for byte); Pixal3D's memory edits of remeshing.py (chunked BVH queries and frees, value-neutral). Upstream's own Windows build (setup.py since f149d59) as it is",
+    "hunks": [
+      {
+        "id": "pyproject-no-torch-pin",
+        "file": "pyproject.toml",
+        "commit": "the fork's a04452a (kept as it is)"
+      },
+      {
+        "id": "local-version",
+        "file": "pyproject.toml",
+        "commit": "xatlas: the chart growing and the task scheduler faster, the same atlas (post7; before it: the ray-stab's inside test for any subset of a call's points, post6)"
+      },
+      {
+        "id": "gitignore-vs",
+        "file": ".gitignore",
+        "commit": "the fork's b9ab99b (kept as it is)"
+      },
+      {
+        "id": "gitmodules-eigen",
+        "file": ".gitmodules",
+        "commit": "cubvh: vendored at ce92267 instead of a submodule"
+      },
+      {
+        "id": "cubvh-build-without-the-gil",
+        "file": "third_party/cubvh/src/bindings.cpp",
+        "commit": "cubvh: build the tree without Python's lock"
+      },
+      {
+        "id": "cubvh-tree-upload-release",
+        "file": "third_party/cubvh/include/gpu/bvh.cuh",
+        "commit": "cubvh: the card copy of the tree on demand"
+      },
+      {
+        "id": "cubvh-tree-build-without-upload",
+        "file": "third_party/cubvh/src/bvh.cu",
+        "commit": "cubvh: the card copy of the tree on demand"
+      },
+      {
+        "id": "cubvh-api-upload-release",
+        "file": "third_party/cubvh/include/gpu/api_gpu.h",
+        "commit": "cubvh: the card copy of the tree on demand"
+      },
+      {
+        "id": "cubvh-impl-mutex-include",
+        "file": "third_party/cubvh/src/api_gpu.cu",
+        "commit": "cubvh: the card copy of the tree on demand"
+      },
+      {
+        "id": "cubvh-impl-upload-flag",
+        "file": "third_party/cubvh/src/api_gpu.cu",
+        "commit": "cubvh: the card copy of the tree on demand"
+      },
+      {
+        "id": "cubvh-impl-build-without-upload",
+        "file": "third_party/cubvh/src/api_gpu.cu",
+        "commit": "cubvh: the card copy of the tree on demand"
+      },
+      {
+        "id": "cubvh-impl-upload-release",
+        "file": "third_party/cubvh/src/api_gpu.cu",
+        "commit": "cubvh: the card copy of the tree on demand"
+      },
+      {
+        "id": "cubvh-impl-lazy-upload",
+        "file": "third_party/cubvh/src/api_gpu.cu",
+        "commit": "cubvh: the card copy of the tree on demand"
+      },
+      {
+        "id": "cubvh-impl-state-and-factory",
+        "file": "third_party/cubvh/src/api_gpu.cu",
+        "commit": "cubvh: the card copy of the tree on demand"
+      },
+      {
+        "id": "cubvh-bindings-upload-release",
+        "file": "third_party/cubvh/src/bindings.cpp",
+        "commit": "cubvh: the card copy of the tree on demand"
+      },
+      {
+        "id": "cubvh-bindings-create-upload-arg",
+        "file": "third_party/cubvh/src/bindings.cpp",
+        "commit": "cubvh: the card copy of the tree on demand"
+      },
+      {
+        "id": "bvh-py-upload-arg",
+        "file": "cumesh/bvh.py",
+        "commit": "cubvh: the card copy of the tree on demand"
+      },
+      {
+        "id": "bvh-py-upload-release",
+        "file": "cumesh/bvh.py",
+        "commit": "cubvh: the card copy of the tree on demand"
+      },
+      {
+        "id": "cubvh-ray-intersect-any",
+        "file": "third_party/cubvh/src/bvh.cu",
+        "commit": "cubvh: the ray-stab's inside test with an any-hit traversal"
+      },
+      {
+        "id": "cubvh-raystab-any-hit",
+        "file": "third_party/cubvh/src/bvh.cu",
+        "commit": "cubvh: the ray-stab's inside test with an any-hit traversal"
+      },
+      {
+        "id": "connectivity-get-edges-lean",
+        "file": "src/connectivity.cu",
+        "commit": "fill_holes' chain in less card memory"
+      },
+      {
+        "id": "connectivity-boundaries-exact",
+        "file": "src/connectivity.cu",
+        "commit": "fill_holes' chain in less card memory"
+      },
+      {
+        "id": "connectivity-manifold-boundary-verts-exact",
+        "file": "src/connectivity.cu",
+        "commit": "fill_holes' chain in less card memory"
+      },
+      {
+        "id": "clean-up-fill-holes-free-tables-first",
+        "file": "src/clean_up.cu",
+        "commit": "fill_holes' chain in less card memory"
+      },
+      {
+        "id": "remeshing-grid-bvh-chunks",
+        "file": "cumesh/remeshing.py",
+        "commit": "remeshing: Pixal3D's memory edits, without the chunked grid expansion"
+      },
+      {
+        "id": "remeshing-vertex-bvh-chunks",
+        "file": "cumesh/remeshing.py",
+        "commit": "remeshing: Pixal3D's memory edits, without the chunked grid expansion"
+      },
+      {
+        "id": "remeshing-free-after-dual-contouring",
+        "file": "cumesh/remeshing.py",
+        "commit": "remeshing: Pixal3D's memory edits, without the chunked grid expansion"
+      },
+      {
+        "id": "remeshing-free-topology-a",
+        "file": "cumesh/remeshing.py",
+        "commit": "remeshing: Pixal3D's memory edits, without the chunked grid expansion"
+      },
+      {
+        "id": "remeshing-free-topology-b",
+        "file": "cumesh/remeshing.py",
+        "commit": "remeshing: Pixal3D's memory edits, without the chunked grid expansion"
+      },
+      {
+        "id": "remeshing-free-topology-c",
+        "file": "cumesh/remeshing.py",
+        "commit": "remeshing: Pixal3D's memory edits, without the chunked grid expansion"
+      },
+      {
+        "id": "remeshing-free-topology-d",
+        "file": "cumesh/remeshing.py",
+        "commit": "remeshing: Pixal3D's memory edits, without the chunked grid expansion"
+      },
+      {
+        "id": "cubvh-build-threads-includes",
+        "file": "third_party/cubvh/src/bvh.cu",
+        "commit": "cubvh: the tree built on several threads, the same tree byte for byte; version 0.0.1.post5+cu128torch2.8"
+      },
+      {
+        "id": "cubvh-build-threads",
+        "file": "third_party/cubvh/src/bvh.cu",
+        "commit": "cubvh: the tree built on several threads, the same tree byte for byte; version 0.0.1.post5+cu128torch2.8"
+      },
+      {
+        "id": "cubvh-raystab-hits-declaration",
+        "file": "third_party/cubvh/src/bvh.cu",
+        "commit": "cubvh: the ray-stab's inside test for any subset of a call's points and any range of its directions, the same verdicts bit for bit; version 0.0.1.post6+cu128torch2.8"
+      },
+      {
+        "id": "cubvh-raystab-hits",
+        "file": "third_party/cubvh/src/bvh.cu",
+        "commit": "cubvh: the ray-stab's inside test for any subset of a call's points and any range of its directions, the same verdicts bit for bit; version 0.0.1.post6+cu128torch2.8"
+      },
+      {
+        "id": "cubvh-raystab-hits-kernel",
+        "file": "third_party/cubvh/src/bvh.cu",
+        "commit": "cubvh: the ray-stab's inside test for any subset of a call's points and any range of its directions, the same verdicts bit for bit; version 0.0.1.post6+cu128torch2.8"
+      },
+      {
+        "id": "cubvh-tree-raystab-hits",
+        "file": "third_party/cubvh/include/gpu/bvh.cuh",
+        "commit": "cubvh: the ray-stab's inside test for any subset of a call's points and any range of its directions, the same verdicts bit for bit; version 0.0.1.post6+cu128torch2.8"
+      },
+      {
+        "id": "cubvh-api-raystab-hits",
+        "file": "third_party/cubvh/include/gpu/api_gpu.h",
+        "commit": "cubvh: the ray-stab's inside test for any subset of a call's points and any range of its directions, the same verdicts bit for bit; version 0.0.1.post6+cu128torch2.8"
+      },
+      {
+        "id": "cubvh-impl-raystab-hits",
+        "file": "third_party/cubvh/src/api_gpu.cu",
+        "commit": "cubvh: the ray-stab's inside test for any subset of a call's points and any range of its directions, the same verdicts bit for bit; version 0.0.1.post6+cu128torch2.8"
+      },
+      {
+        "id": "cubvh-bindings-raystab-hits",
+        "file": "third_party/cubvh/src/bindings.cpp",
+        "commit": "cubvh: the ray-stab's inside test for any subset of a call's points and any range of its directions, the same verdicts bit for bit; version 0.0.1.post6+cu128torch2.8"
+      },
+      {
+        "id": "bvh-py-raystab-directions",
+        "file": "cumesh/bvh.py",
+        "commit": "cubvh: the ray-stab's inside test for any subset of a call's points and any range of its directions, the same verdicts bit for bit; version 0.0.1.post6+cu128torch2.8"
+      },
+      {
+        "id": "bvh-py-raystab-inside",
+        "file": "cumesh/bvh.py",
+        "commit": "cubvh: the ray-stab's inside test for any subset of a call's points and any range of its directions, the same verdicts bit for bit; version 0.0.1.post6+cu128torch2.8"
+      },
+      {
+        "id": "bvh-py-ray-hits",
+        "file": "cumesh/bvh.py",
+        "commit": "cubvh: an any-hit ray query, ray_trace's hit or miss bit for bit without the search for the nearest hit"
+      },
+      {
+        "id": "cubvh-api-ray-hits",
+        "file": "third_party/cubvh/include/gpu/api_gpu.h",
+        "commit": "cubvh: an any-hit ray query, ray_trace's hit or miss bit for bit without the search for the nearest hit"
+      },
+      {
+        "id": "cubvh-tree-ray-hits",
+        "file": "third_party/cubvh/include/gpu/bvh.cuh",
+        "commit": "cubvh: an any-hit ray query, ray_trace's hit or miss bit for bit without the search for the nearest hit"
+      },
+      {
+        "id": "cubvh-impl-ray-hits",
+        "file": "third_party/cubvh/src/api_gpu.cu",
+        "commit": "cubvh: an any-hit ray query, ray_trace's hit or miss bit for bit without the search for the nearest hit"
+      },
+      {
+        "id": "cubvh-bindings-ray-hits",
+        "file": "third_party/cubvh/src/bindings.cpp",
+        "commit": "cubvh: an any-hit ray query, ray_trace's hit or miss bit for bit without the search for the nearest hit"
+      },
+      {
+        "id": "cubvh-ray-hits-declaration",
+        "file": "third_party/cubvh/src/bvh.cu",
+        "commit": "cubvh: an any-hit ray query, ray_trace's hit or miss bit for bit without the search for the nearest hit"
+      },
+      {
+        "id": "cubvh-ray-hits",
+        "file": "third_party/cubvh/src/bvh.cu",
+        "commit": "cubvh: an any-hit ray query, ray_trace's hit or miss bit for bit without the search for the nearest hit"
+      },
+      {
+        "id": "cubvh-ray-hits-kernel",
+        "file": "third_party/cubvh/src/bvh.cu",
+        "commit": "cubvh: an any-hit ray query, ray_trace's hit or miss bit for bit without the search for the nearest hit"
+      },
+      {
+        "id": "xatlas-grid-and-scheduler-1",
+        "file": "third_party/xatlas/xatlas.cpp",
+        "commit": "xatlas: a chart's boundary grid built once per edge set (only its used cells cleared, each cell's tail kept, the edges' cells kept for the self-check, piecewise parameterization's few-edge checks without the cell lists) and the task scheduler waking one worker a task and sleeping instead of spinning in wait(), the same atlas byte for byte; version 0.0.1.post7+cu128torch2.8"
+      },
+      {
+        "id": "xatlas-grid-and-scheduler-2",
+        "file": "third_party/xatlas/xatlas.cpp",
+        "commit": "xatlas: a chart's boundary grid built once per edge set (only its used cells cleared, each cell's tail kept, the edges' cells kept for the self-check, piecewise parameterization's few-edge checks without the cell lists) and the task scheduler waking one worker a task and sleeping instead of spinning in wait(), the same atlas byte for byte; version 0.0.1.post7+cu128torch2.8"
+      },
+      {
+        "id": "xatlas-grid-and-scheduler-3",
+        "file": "third_party/xatlas/xatlas.cpp",
+        "commit": "xatlas: a chart's boundary grid built once per edge set (only its used cells cleared, each cell's tail kept, the edges' cells kept for the self-check, piecewise parameterization's few-edge checks without the cell lists) and the task scheduler waking one worker a task and sleeping instead of spinning in wait(), the same atlas byte for byte; version 0.0.1.post7+cu128torch2.8"
+      },
+      {
+        "id": "xatlas-grid-and-scheduler-4",
+        "file": "third_party/xatlas/xatlas.cpp",
+        "commit": "xatlas: a chart's boundary grid built once per edge set (only its used cells cleared, each cell's tail kept, the edges' cells kept for the self-check, piecewise parameterization's few-edge checks without the cell lists) and the task scheduler waking one worker a task and sleeping instead of spinning in wait(), the same atlas byte for byte; version 0.0.1.post7+cu128torch2.8"
+      },
+      {
+        "id": "xatlas-grid-and-scheduler-5",
+        "file": "third_party/xatlas/xatlas.cpp",
+        "commit": "xatlas: a chart's boundary grid built once per edge set (only its used cells cleared, each cell's tail kept, the edges' cells kept for the self-check, piecewise parameterization's few-edge checks without the cell lists) and the task scheduler waking one worker a task and sleeping instead of spinning in wait(), the same atlas byte for byte; version 0.0.1.post7+cu128torch2.8"
+      },
+      {
+        "id": "xatlas-grid-and-scheduler-6",
+        "file": "third_party/xatlas/xatlas.cpp",
+        "commit": "xatlas: a chart's boundary grid built once per edge set (only its used cells cleared, each cell's tail kept, the edges' cells kept for the self-check, piecewise parameterization's few-edge checks without the cell lists) and the task scheduler waking one worker a task and sleeping instead of spinning in wait(), the same atlas byte for byte; version 0.0.1.post7+cu128torch2.8"
+      },
+      {
+        "id": "xatlas-grid-and-scheduler-7",
+        "file": "third_party/xatlas/xatlas.cpp",
+        "commit": "xatlas: a chart's boundary grid built once per edge set (only its used cells cleared, each cell's tail kept, the edges' cells kept for the self-check, piecewise parameterization's few-edge checks without the cell lists) and the task scheduler waking one worker a task and sleeping instead of spinning in wait(), the same atlas byte for byte; version 0.0.1.post7+cu128torch2.8"
+      },
+      {
+        "id": "xatlas-grid-and-scheduler-8",
+        "file": "third_party/xatlas/xatlas.cpp",
+        "commit": "xatlas: a chart's boundary grid built once per edge set (only its used cells cleared, each cell's tail kept, the edges' cells kept for the self-check, piecewise parameterization's few-edge checks without the cell lists) and the task scheduler waking one worker a task and sleeping instead of spinning in wait(), the same atlas byte for byte; version 0.0.1.post7+cu128torch2.8"
+      },
+      {
+        "id": "xatlas-grid-and-scheduler-9",
+        "file": "third_party/xatlas/xatlas.cpp",
+        "commit": "xatlas: a chart's boundary grid built once per edge set (only its used cells cleared, each cell's tail kept, the edges' cells kept for the self-check, piecewise parameterization's few-edge checks without the cell lists) and the task scheduler waking one worker a task and sleeping instead of spinning in wait(), the same atlas byte for byte; version 0.0.1.post7+cu128torch2.8"
+      },
+      {
+        "id": "xatlas-grid-and-scheduler-10",
+        "file": "third_party/xatlas/xatlas.cpp",
+        "commit": "xatlas: a chart's boundary grid built once per edge set (only its used cells cleared, each cell's tail kept, the edges' cells kept for the self-check, piecewise parameterization's few-edge checks without the cell lists) and the task scheduler waking one worker a task and sleeping instead of spinning in wait(), the same atlas byte for byte; version 0.0.1.post7+cu128torch2.8"
+      },
+      {
+        "id": "xatlas-grid-and-scheduler-11",
+        "file": "third_party/xatlas/xatlas.cpp",
+        "commit": "xatlas: a chart's boundary grid built once per edge set (only its used cells cleared, each cell's tail kept, the edges' cells kept for the self-check, piecewise parameterization's few-edge checks without the cell lists) and the task scheduler waking one worker a task and sleeping instead of spinning in wait(), the same atlas byte for byte; version 0.0.1.post7+cu128torch2.8"
+      },
+      {
+        "id": "xatlas-grid-and-scheduler-12",
+        "file": "third_party/xatlas/xatlas.cpp",
+        "commit": "xatlas: a chart's boundary grid built once per edge set (only its used cells cleared, each cell's tail kept, the edges' cells kept for the self-check, piecewise parameterization's few-edge checks without the cell lists) and the task scheduler waking one worker a task and sleeping instead of spinning in wait(), the same atlas byte for byte; version 0.0.1.post7+cu128torch2.8"
+      }
+    ],
+    "structure": [
+      {
+        "id": "cubvh-vendored",
+        "file": "third_party/cubvh/ (cubvh ce92267's tree as plain files)",
+        "commit": "cubvh: vendored at ce92267 instead of a submodule"
+      },
+      {
+        "id": "eigen-submodule",
+        "file": "third_party/cubvh/third_party/eigen (submodule link at eigen e63d9f6cc)",
+        "commit": "cubvh: vendored at ce92267 instead of a submodule"
+      }
+    ],
+    "dropped_since_post3": {
+      "setup-msvc-flags": "upstream's setup.py has its own Windows flags since f149d59 (/O2 /std:c++17 and more)",
+      "setup-ext-C-flags": "as setup-msvc-flags",
+      "setup-ext-cubvh-flags": "as setup-msvc-flags; the cubvh include of src/ was for the ssize_t header only",
+      "setup-ext-xatlas-flags": "as setup-msvc-flags",
+      "ext-ssize_t": "CuMesh's own sources never use ssize_t; the need was cubvh's api_cpu.h, fixed in cubvh a3d8d25",
+      "cubvh-bindings-ssize_t": "cubvh a3d8d25 uses py::ssize_t",
+      "msvc-compat-header": "as ext-ssize_t",
+      "atlas-cub-sum-for-cuda-12.8": "upstream f149d59/063a714 moved the #if out of the macro's arguments",
+      "connectivity-free-manifold-vert-idx": "upstream 4843631 frees the list (after a stream sync)",
+      "remeshing-memory-edits": "the whole-file copy of remeshing_pixal3d.py is now the three remeshing-* hunks"
+    }
+  },
+  "python": "CPython 3.11.9 (spellcast3d tools/python), throw-away build venv",
+  "torch_at_build": "2.8.0+cu128 (CUDA 12.8) from code\\venvs\\pixal3d via a .pth (not installed/modified)",
+  "msvc": "Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35213 for x64 (toolset 14.44.35207), dynamic CRT /MD like torch",
+  "windows_sdk": "10.0.26100.0",
+  "cuda": "CUDA 12.8 (nvcc V12.8.93) at C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.8",
+  "torch_cuda_arch_list": "6.1;7.0;7.5;8.0;8.6;8.9;9.0;10.0;12.0+PTX",
+  "cuobjdump": {
+    "_C.cp311-win_amd64.pyd": {
+      "sass_sm": [
+        61,
+        70,
+        75,
+        80,
+        86,
+        89,
+        90,
+        100,
+        120
+      ],
+      "ptx_compute": [
+        120
+      ],
+      "cubin_images": 99,
+      "ptx_images": 11
+    },
+    "_cubvh.cp311-win_amd64.pyd": {
+      "sass_sm": [
+        61,
+        70,
+        75,
+        80,
+        86,
+        89,
+        90,
+        100,
+        120
+      ],
+      "ptx_compute": [
+        120
+      ],
+      "cubin_images": 18,
+      "ptx_images": 2
+    }
+  },
+  "pyds": [
+    "cumesh/_C.cp311-win_amd64.pyd",
+    "cumesh/_cubvh.cp311-win_amd64.pyd",
+    "cumesh/_cumesh_xatlas.cp311-win_amd64.pyd"
+  ],
+  "pyd_dll_imports": {
+    "_C.cp311-win_amd64.pyd": [
+      "c10.dll",
+      "torch_cpu.dll",
+      "torch_python.dll",
+      "cudart64_12.dll",
+      "c10_cuda.dll",
+      "MSVCP140.dll",
+      "python311.dll",
+      "KERNEL32.dll",
+      "VCRUNTIME140.dll",
+      "VCRUNTIME140_1.dll",
+      "api-ms-win-crt-runtime-l1-1-0.dll",
+      "api-ms-win-crt-heap-l1-1-0.dll",
+      "api-ms-win-crt-environment-l1-1-0.dll",
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "api-ms-win-crt-math-l1-1-0.dll",
+      "api-ms-win-crt-stdio-l1-1-0.dll"
+    ],
+    "_cubvh.cp311-win_amd64.pyd": [
+      "c10.dll",
+      "torch_cpu.dll",
+      "torch_python.dll",
+      "cudart64_12.dll",
+      "c10_cuda.dll",
+      "MSVCP140.dll",
+      "python311.dll",
+      "KERNEL32.dll",
+      "VCRUNTIME140.dll",
+      "VCRUNTIME140_1.dll",
+      "api-ms-win-crt-runtime-l1-1-0.dll",
+      "api-ms-win-crt-heap-l1-1-0.dll",
+      "api-ms-win-crt-environment-l1-1-0.dll",
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "api-ms-win-crt-math-l1-1-0.dll",
+      "api-ms-win-crt-stdio-l1-1-0.dll",
+      "api-ms-win-crt-convert-l1-1-0.dll"
+    ],
+    "_cumesh_xatlas.cp311-win_amd64.pyd": [
+      "c10.dll",
+      "torch_cpu.dll",
+      "torch_python.dll",
+      "MSVCP140.dll",
+      "python311.dll",
+      "KERNEL32.dll",
+      "VCRUNTIME140_1.dll",
+      "VCRUNTIME140.dll",
+      "api-ms-win-crt-heap-l1-1-0.dll",
+      "api-ms-win-crt-runtime-l1-1-0.dll",
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "api-ms-win-crt-stdio-l1-1-0.dll",
+      "api-ms-win-crt-utility-l1-1-0.dll",
+      "api-ms-win-crt-math-l1-1-0.dll"
+    ]
+  },
+  "build_tools": {
+    "setuptools": "80.9.0",
+    "wheel": "0.45.1",
+    "ninja": "1.13.2.git.kitware.jobserver-pipe-1"
+  },
+  "env": {
+    "CUDA_HOME": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.8",
+    "DISTUTILS_USE_SDK": "1",
+    "FORCE_CUDA": "1",
+    "TORCH_CUDA_ARCH_LIST": "6.1;7.0;7.5;8.0;8.6;8.9;9.0;10.0;12.0+PTX",
+    "MAX_JOBS": "8"
+  },
+  "build_command": "python -m pip wheel <patched export> --no-deps --no-build-isolation -v -w <out>  (inside vcvars64; driver: code/release/wheels/cumesh/build_cumesh_win.py)",
+  "runtime_requirements": {
+    "install": "pip install <this wheel>  (Pixal3D's install.py installs every wheel in its whl folder)",
+    "import_needs": [
+      "torch 2.8.x+cu128",
+      "numpy",
+      "tqdm"
+    ]
+  },
+  "wheel_files": 13,
+  "wheel_license_files": [
+    "cumesh-0.0.1.post7+cu128torch2.8.dist-info/licenses/LICENSE"
+  ],
+  "build_log": "release\\cache\\wheels\\logs\\cumesh-build.log"
+}

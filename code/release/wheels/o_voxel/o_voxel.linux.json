@@ -1,0 +1,243 @@
+{
+  "wheel": "o_voxel-0.0.1-cp311-cp311-linux_x86_64.whl",
+  "sha256": "595764bc5f08de1300dffb67d9527a74ee2ba510abd43ff6bb20f2da98d149d8",
+  "size_bytes": 438315,
+  "tags": [
+    "cp311-cp311-linux_x86_64"
+  ],
+  "build_seconds": 1458,
+  "sources": {
+    "repo": "https://github.com/IgorAherne/TRELLIS.2-stableprojectorz.git",
+    "commit": "ac2616fe85d2fe93abf51dfb1e1283a20be92b96",
+    "folder": "o-voxel",
+    "submodules": {
+      "o-voxel/third_party/eigen": "21e4582d1739107337a03460c81412981130373e"
+    },
+    "how": "blob-less clone with a sparse checkout of o-voxel, submodule update --init --recursive"
+  },
+  "patches": [
+    {
+      "id": "arch-list-from-the-environment",
+      "file": "o-voxel/setup.py",
+      "removed_lines": [
+        "nvcc_flags.extend(arch_flags)",
+        "os.environ['TORCH_CUDA_ARCH_LIST'] = '6.1;7.5;8.6;8.9;9.0'"
+      ],
+      "why": "setup.py names its own -gencode list and overwrites TORCH_CUDA_ARCH_LIST; without the two lines torch's build takes the list from the environment. Build-time only (sed in the build script); ARCH_LIST=source builds the file as committed"
+    }
+  ],
+  "torch_cuda_arch_list": "6.1;7.0;7.5;8.0;8.6;8.9;9.0;10.0;12.0+PTX",
+  "torch_cuda_arch_list_from": "no Windows sidecar: the list given for such wheels (the Windows wheel holds sm_61, 75, 86, 89, 90 + PTX of 90: setup.py's own list)",
+  "cuobjdump": {
+    "o_voxel/_C.cpython-311-x86_64-linux-gnu.so": {
+      "sass_sm": [
+        "sm_61",
+        "sm_70",
+        "sm_75",
+        "sm_80",
+        "sm_86",
+        "sm_89",
+        "sm_90",
+        "sm_100",
+        "sm_120"
+      ],
+      "ptx_compute": [
+        "sm_120"
+      ],
+      "cubin_images": 45,
+      "ptx_images": 5
+    }
+  },
+  "toolchain": {
+    "os": "Ubuntu 22.04.5 LTS",
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.10) 2.35",
+    "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "nvcc": "Build cuda_12.8.r12.8/compiler.35583870_0",
+    "cuda_toolkit": "/usr/local/cuda-12.8",
+    "python": "3.11.18",
+    "torch": "2.8.0+cu128",
+    "torch_cuda": "12.8",
+    "setuptools": "80.9.0",
+    "wheel": "0.45.1",
+    "ninja": "1.13.2.git.kitware.jobserver-pipe-1"
+  },
+  "build": {
+    "script": "code/release/wheels/o_voxel/build_o_voxel_linux.sh",
+    "command": "python -m pip wheel . --no-deps --no-build-isolation --disable-pip-version-check -v -w <out>",
+    "env": {
+      "CUDA_HOME": "/usr/local/cuda-12.8",
+      "FORCE_CUDA": "1",
+      "MAX_JOBS": "13",
+      "CC": "gcc",
+      "CXX": "g++",
+      "CFLAGS": "-pthread -O3 -DNDEBUG -fwrapv",
+      "LDSHARED": "gcc -pthread -shared",
+      "LDCXXSHARED": "g++ -pthread -shared",
+      "unset": "CXXFLAGS CPPFLAGS LDFLAGS NVCC_PREPEND_FLAGS NVCC_APPEND_FLAGS",
+      "TORCH_CUDA_ARCH_LIST": "6.1;7.0;7.5;8.0;8.6;8.9;9.0;10.0;12.0+PTX"
+    }
+  },
+  "build_seconds_note": "wall time on a container held to 7.68 CPU cores and shared with another build at the time: not a figure to plan with",
+  "shared_objects": {
+    "o_voxel/_C.cpython-311-x86_64-linux-gnu.so": {
+      "size_bytes": 2003712,
+      "sha256": "9ae7f55a308e26a922957e965ee5c7fd741aad34d736ed69c2e1870d42980d47",
+      "needed": [
+        "libc10.so",
+        "libtorch_cpu.so",
+        "libtorch_python.so",
+        "libcudart.so.12",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "runpath": [],
+      "ldd_not_found": [],
+      "symbol_versions_max": {
+        "GLIBC": "2.32",
+        "GLIBCXX": "3.4.21",
+        "CXXABI": "1.3.9",
+        "GCC": "3.0"
+      },
+      "host_instructions": {
+        "total": 65608,
+        "scalar_float_sse2": 3438,
+        "scalar_float_vex": 0,
+        "other_vex": 0,
+        "avx2": 0,
+        "fma": 0,
+        "bmi1": 0,
+        "bmi2": 0,
+        "avx512": 0,
+        "f16c": 0,
+        "movbe": 0,
+        "lzcnt_tzcnt": 0
+      }
+    }
+  },
+  "metadata": {
+    "Name": [
+      "o_voxel"
+    ],
+    "Version": [
+      "0.0.1"
+    ],
+    "Requires-Dist": [
+      "numpy",
+      "plyfile",
+      "trimesh",
+      "tqdm",
+      "zstandard",
+      "easydict"
+    ],
+    "Requires-Python": [
+      ">=3.8"
+    ]
+  },
+  "wheel_files": 16,
+  "smoke": {
+    "test128": {
+      "ok": true,
+      "result": {
+        "version": "0.0.1",
+        "voxels": 12344,
+        "voxel_radius_min_max": [
+          0.38487961888313293,
+          0.41184547543525696
+        ],
+        "dual_vertex_radius_min_max": [
+          0.39818859100341797,
+          0.40001770853996277
+        ],
+        "z_order_cpu_equals_cuda": true,
+        "z_order_roundtrip": true,
+        "hilbert_cpu_equals_cuda": true,
+        "hilbert_roundtrip": true,
+        "dual_vertex_offsets_min_max": [
+          0.0,
+          1.0
+        ],
+        "mesh_back": {
+          "vertices": 12344,
+          "faces": 24684,
+          "radius_min_max": [
+            0.39818859100341797,
+            0.40001770853996277
+          ]
+        },
+        "vxz_roundtrip": true,
+        "vxz_bytes": 3627,
+        "peak_card_mib": 5
+      }
+    },
+    "test126-plain": {
+      "ok": true,
+      "result": {
+        "version": "0.0.1",
+        "voxels": 12344,
+        "voxel_radius_min_max": [
+          0.38487961888313293,
+          0.41184547543525696
+        ],
+        "dual_vertex_radius_min_max": [
+          0.39818859100341797,
+          0.40001770853996277
+        ],
+        "z_order_cpu_equals_cuda": true,
+        "z_order_roundtrip": true,
+        "hilbert_cpu_equals_cuda": true,
+        "hilbert_roundtrip": true,
+        "dual_vertex_offsets_min_max": [
+          0.0,
+          1.0
+        ],
+        "mesh_back": {
+          "vertices": 12344,
+          "faces": 24684,
+          "radius_min_max": [
+            0.39818859100341797,
+            0.40001770853996277
+          ]
+        },
+        "vxz_roundtrip": true,
+        "vxz_bytes": 3627,
+        "peak_card_mib": 5
+      }
+    },
+    "test126-cuda128rt": {
+      "ok": true,
+      "result": {
+        "version": "0.0.1",
+        "voxels": 12344,
+        "voxel_radius_min_max": [
+          0.38487961888313293,
+          0.41184547543525696
+        ],
+        "dual_vertex_radius_min_max": [
+          0.39818859100341797,
+          0.40001770853996277
+        ],
+        "z_order_cpu_equals_cuda": true,
+        "z_order_roundtrip": true,
+        "hilbert_cpu_equals_cuda": true,
+        "hilbert_roundtrip": true,
+        "dual_vertex_offsets_min_max": [
+          0.0,
+          1.0
+        ],
+        "mesh_back": {
+          "vertices": 12344,
+          "faces": 24684,
+          "radius_min_max": [
+            0.39818859100341797,
+            0.40001770853996277
+          ]
+        },
+        "vxz_roundtrip": true,
+        "vxz_bytes": 3627,
+        "peak_card_mib": 5
+      }
+    }
+  }
+}
